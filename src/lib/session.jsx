@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { auth, neon, q, cleanError } from './neon';
 import { useI18n, hasLang } from './i18n';
+import { guard, isAdminVerified } from './guard';
 
 const SessionCtx = createContext(null);
 
@@ -16,7 +17,7 @@ function authMessage(err) {
 
 export function SessionProvider({ children }) {
   const { setLang } = useI18n();
-  const [state, setState] = useState({ loading: true, user: null, profile: null, seller: null });
+  const [state, setState] = useState({ loading: true, user: null, profile: null, seller: null, verified: false });
 
   const loadProfile = useCallback(async (user) => {
     if (!user) return { profile: null, seller: null };
@@ -44,11 +45,12 @@ export function SessionProvider({ children }) {
       const res = await auth.getSession();
       const user = res?.data?.user || null;
       const extra = user ? await loadProfile(user) : { profile: null, seller: null };
-      setState({ loading: false, user, ...extra });
-      return { user, ...extra };
+      const verified = extra.profile?.role === 'admin' ? await isAdminVerified() : false;
+      setState({ loading: false, user, ...extra, verified });
+      return { user, ...extra, verified };
     } catch (e) {
       console.warn('session', e);
-      setState({ loading: false, user: null, profile: null, seller: null });
+      setState({ loading: false, user: null, profile: null, seller: null, verified: false });
       return { user: null };
     }
   }, [loadProfile]);
@@ -56,6 +58,8 @@ export function SessionProvider({ children }) {
   useEffect(() => { refresh(); }, [refresh]);
 
   const signIn = useCallback(async (email, password) => {
+    const g = await guard('login', { email: email.trim().toLowerCase(), password });
+    if (!g.ok && !g.offline && g.status >= 400 && g.status < 500) throw new Error(g.data.error || 'Could not sign in');
     try {
       await auth.signIn.email({ email: email.trim().toLowerCase(), password });
     } catch (e) { throw new Error(authMessage(e)); }
@@ -70,9 +74,10 @@ export function SessionProvider({ children }) {
   }, [refresh]);
 
   const signOut = useCallback(async () => {
+    try { if (state.profile?.role === 'admin') await guard('otp_end', {}, true); } catch { /* ignore */ }
     try { await auth.signOut(); } catch { /* ignore */ }
-    setState({ loading: false, user: null, profile: null, seller: null });
-  }, []);
+    setState({ loading: false, user: null, profile: null, seller: null, verified: false });
+  }, [state.profile]);
 
   const value = useMemo(() => {
     const role = state.profile?.role || null;
@@ -82,6 +87,7 @@ export function SessionProvider({ children }) {
       isAdmin: role === 'admin' && state.profile?.account_status === 'active',
       isSeller: role === 'farmer' || role === 'supplier' || (role === 'admin' && !!state.seller),
       canLearn: (role === 'farmer' || role === 'admin') && state.profile?.account_status === 'active',
+      needs2fa: role === 'admin' && !state.verified,
       suspended: state.profile?.account_status === 'suspended',
       refresh, signIn, signUp, signOut,
     };

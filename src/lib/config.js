@@ -66,3 +66,6 @@ export const IMAGES = {
   farmCover: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=600&q=70',
 };
 export const FOUNDER_NAME = 'Joshua Likem Nyoape';
+
+// Security guard function: 5-attempt sign-in lockout and admin email verification.
+export const GUARD_URL = 'https://br-mute-darkness-bhu5j5vi-guard.compute.c-10.eu-central-1.aws.neon.tech/';

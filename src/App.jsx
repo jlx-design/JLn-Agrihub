@@ -23,6 +23,7 @@ import Insights from './pages/Insights';
 import { About, Contact } from './pages/Info';
 import SearchPage from './pages/Search';
 import Admin from './pages/Admin';
+import AdminVerify from './pages/AdminVerify';
 import Farmers from './pages/Farmers';
 import Cart from './pages/Cart';
 import { CartProvider } from './lib/cart';
@@ -104,6 +105,7 @@ function Router() {
   }
   if (hit.access === 'learn' && !s.canLearn) return <Empty icon={ShieldAlert} title={t('academy.restricted')} text={t('academy.restrictedText')} action={<LinkButton href="#/">{t('nav.home')}</LinkButton>} />;
   if (hit.access === 'admin' && !s.isAdmin) return <Empty icon={ShieldAlert} title={t('err.forbidden')} text={t('err.forbiddenText')} />;
+  if (hit.access === 'admin' && s.needs2fa) return <AdminVerify />;
   const C = hit.C;
   return <div className="fade-up" key={path}><C params={hit.params} query={query} /></div>;
 }
