@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Sprout, ShoppingBag, Wrench, ArrowRight, ArrowLeft } from 'lucide-react';
 import { useT, useI18n, LANGUAGES } from '../lib/i18n';
 import { useSession } from '../lib/session';
@@ -23,13 +23,17 @@ export default function Welcome({ query }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
   const next = query.next ? decodeURIComponent(query.next) : null;
+  const [admin, setAdmin] = useState(false);
+  useEffect(() => {
+    neon.rpc('is_bootstrap_admin').then(({ data }) => { if (data === true) { setAdmin(true); setRole('buyer'); setStep(2); } }).catch(() => {});
+  }, []);
 
   const roles = [
     { id: 'farmer', icon: Sprout, title: t('welcome.farmer'), text: t('welcome.farmerText') },
     { id: 'buyer', icon: ShoppingBag, title: t('welcome.buyer'), text: t('welcome.buyerText') },
     { id: 'supplier', icon: Wrench, title: t('welcome.supplier'), text: t('welcome.supplierText') },
   ];
-  const seller = role === 'farmer' || role === 'supplier';
+  const seller = !admin && (role === 'farmer' || role === 'supplier');
 
   const finish = async (e) => {
     e.preventDefault();
@@ -56,7 +60,7 @@ export default function Welcome({ query }) {
       }
       try { localStorage.removeItem('jln.role'); } catch { /* ignore */ }
       const s = await refresh();
-      navigate(next || (s.profile?.role === 'farmer' || s.profile?.role === 'supplier' ? '/farm' : '/'), { replace: true });
+      navigate(next || (s.profile?.role === 'admin' ? '/admin' : s.profile?.role === 'farmer' || s.profile?.role === 'supplier' ? '/farm' : '/'), { replace: true });
     } catch (e2) { setErr(e2); } finally { setBusy(false); }
   };
 
