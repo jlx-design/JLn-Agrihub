@@ -28,7 +28,7 @@ export default function FarmHub({ params }) {
       <div className="flex items-start justify-between gap-3 mb-4">
         <div className="min-w-0">
           <p className="text-sm text-muted">{supplier ? t('nav.myBusiness') : t('nav.myFarm')}</p>
-          <h1 className="text-2xl font-extrabold text-forest-900 truncate">{seller.name}</h1>
+          <h1 className="t-h1 text-forest-900 truncate">{seller.name}</h1>
           <div className="mt-1">{seller.verification_status === 'verified' ? <Badge tone="green"><BadgeCheck className="h-3.5 w-3.5" />{t('seller.verified')}</Badge> : <Badge tone={seller.verification_status === 'pending' ? 'gold' : 'gray'}>{t('verify.' + seller.verification_status)}</Badge>}</div>
         </div>
         <Button onClick={() => navigate('/farm/listings/new')} className="shrink-0"><Plus className="h-5 w-5" /><span className="hidden sm:inline">{t('listing.add')}</span></Button>
@@ -76,12 +76,12 @@ function Overview({ supplier }) {
         {seller.verification_status === 'unverified' && (
           <Card className="p-4 flex items-center gap-3 bg-gold-100/60 border-gold-400/40">
             <BadgeCheck className="h-6 w-6 text-gold-600 shrink-0" />
-            <div className="flex-1 text-sm"><div className="font-bold text-forest-900">{t('verify.promptTitle')}</div><div className="text-muted">{t('verify.promptText')}</div></div>
+            <div className="flex-1 text-sm"><div className="t-h3 text-forest-900">{t('verify.promptTitle')}</div><div className="text-muted">{t('verify.promptText')}</div></div>
             <LinkButton href="#/profile" size="sm" variant="secondary">{t('verify.request')}</LinkButton>
           </Card>
         )}
         <Card className="p-4">
-          <div className="flex items-center justify-between mb-3"><h2 className="font-bold text-forest-900">{t('farm.latestRequests')}</h2><Link to="/farm/orders" className="text-sm font-semibold text-leaf-600">{t('common.seeAll')}</Link></div>
+          <div className="flex items-center justify-between mb-3"><h2 className="t-h3 text-forest-900">{t('farm.latestRequests')}</h2><Link to="/farm/orders" className="text-sm font-semibold text-leaf-600">{t('common.seeAll')}</Link></div>
           {d.open.length === 0 ? <p className="text-sm text-muted py-4 text-center">{t('farm.noRequests')}</p> : (
             <ul className="divide-y divide-line/70">
               {d.open.map((o) => (
@@ -104,7 +104,7 @@ function Overview({ supplier }) {
         <WeatherCard region={seller.region} compact />
         {!supplier && (
           <Card className="p-4">
-            <div className="flex items-center justify-between mb-2"><h2 className="font-bold text-forest-900">{t('farm.todayTasks')}</h2><Link to="/farm/records" className="text-sm font-semibold text-leaf-600">{t('common.seeAll')}</Link></div>
+            <div className="flex items-center justify-between mb-2"><h2 className="t-h3 text-forest-900">{t('farm.todayTasks')}</h2><Link to="/farm/records" className="text-sm font-semibold text-leaf-600">{t('common.seeAll')}</Link></div>
             {d.tasks.length === 0 ? <p className="text-sm text-muted">{t('farm.noTasks')}</p> : (
               <ul className="space-y-2">{d.tasks.map((x) => <li key={x.id} className="flex items-center gap-2 text-sm"><Circle className="h-4 w-4 text-leaf-500" /><span className="flex-1 truncate">{x.title}</span><span className={cx('text-xs', new Date(x.due_date) < new Date(new Date().toDateString()) ? 'text-red-600' : 'text-muted')}>{date(x.due_date, { day: 'numeric', month: 'short' })}</span></li>)}</ul>
             )}
@@ -248,7 +248,7 @@ function Sales() {
       {rows.length === 0 ? <Card><Empty icon={Wallet} title={t('sales.none')} text={t('sales.noneText')} /></Card> : (
         <>
           <Card className="p-4">
-            <h2 className="font-bold text-forest-900 mb-3">{t('sales.byProduct')}</h2>
+            <h2 className="t-h3 text-forest-900 mb-3">{t('sales.byProduct')}</h2>
             <div className="space-y-2">{byProduct.map(([name, v]) => (
               <div key={name}><div className="flex justify-between text-sm"><span className="truncate">{name}</span><span className="font-semibold">{money(v)}</span></div><div className="h-2 rounded-full bg-sand mt-1"><div className="h-2 rounded-full bg-leaf-500" style={{ width: Math.max(4, (v / byProduct[0][1]) * 100) + '%' }} /></div></div>
             ))}</div>

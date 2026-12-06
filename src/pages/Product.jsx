@@ -66,19 +66,19 @@ export default function ProductPage({ params }) {
             {p.kind === 'service' && <Badge tone="gold">{t('product.service')}</Badge>}
             {!available && <Badge tone="gray">{p.status === 'paused' ? t('listing.paused') : t('product.soldOut')}</Badge>}
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-forest-900 tracking-tight">{p.name}</h1>
+          <h1 className="t-h1 text-forest-900">{p.name}</h1>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-forest-800">{money(p.price)}</span>
+            <span className="text-[1.625rem] sm:text-3xl font-bold tracking-tight tabular-nums text-forest-800">{money(p.price)}</span>
             <span className="text-muted">/ {p.unit}</span>
           </div>
           <div className="mt-4 grid grid-cols-2 gap-2 text-sm">
-            {p.kind === 'product' && <Card className="p-3"><div className="text-muted text-xs">{t('product.quantity')}</div><div className="font-bold text-forest-900">{num(p.quantity_available)} {p.unit}</div></Card>}
-            <Card className="p-3"><div className="text-muted text-xs">{t('product.minOrder')}</div><div className="font-bold text-forest-900">{num(p.min_order)} {p.unit}</div></Card>
+            {p.kind === 'product' && <Card className="p-3"><div className="text-muted text-xs">{t('product.quantity')}</div><div className="t-h3 text-forest-900">{num(p.quantity_available)} {p.unit}</div></Card>}
+            <Card className="p-3"><div className="text-muted text-xs">{t('product.minOrder')}</div><div className="t-h3 text-forest-900">{num(p.min_order)} {p.unit}</div></Card>
             <Card className="p-3"><div className="text-muted text-xs">{t('product.location')}</div><div className="font-bold text-forest-900 flex items-center gap-1"><MapPin className="h-4 w-4" />{p.region}</div></Card>
-            <Card className="p-3"><div className="text-muted text-xs">{t('product.listed')}</div><div className="font-bold text-forest-900">{date(p.created_at)}</div></Card>
+            <Card className="p-3"><div className="text-muted text-xs">{t('product.listed')}</div><div className="t-h3 text-forest-900">{date(p.created_at)}</div></Card>
           </div>
 
-          {p.description && <div className="mt-5"><h2 className="font-bold text-forest-900 mb-1">{t('product.description')}</h2><p className="text-ink/85 whitespace-pre-line leading-relaxed">{p.description}</p></div>}
+          {p.description && <div className="mt-5"><h2 className="t-h3 text-forest-900 mb-1">{t('product.description')}</h2><p className="text-ink/85 whitespace-pre-line leading-relaxed">{p.description}</p></div>}
 
           <div className="mt-6 grid sm:grid-cols-3 gap-2">
             {mine ? (
@@ -113,7 +113,7 @@ export default function ProductPage({ params }) {
 
       {related.length > 0 && (
         <section className="mt-10">
-          <h2 className="text-xl font-extrabold text-forest-900 mb-4">{t('product.related')}</h2>
+          <h2 className="t-h2 text-forest-900 mb-4">{t('product.related')}</h2>
           <ProductGrid items={related} />
         </section>
       )}

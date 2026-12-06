@@ -94,8 +94,8 @@ export default function Market({ query }) {
 
   return (
     <div className="max-w-6xl mx-auto px-4 pt-5">
-      <h1 className="text-2xl font-extrabold text-forest-900">{t('market.title')}</h1>
-      <p className="text-sm text-muted">{t('market.subtitle')}</p>
+      <h1 className="t-h1 text-forest-900">{t('market.title')}</h1>
+      <p className="t-small text-muted mt-1">{t('market.subtitle')}</p>
       <div className="mt-4 flex gap-2">
         <form className="relative flex-1" onSubmit={(e) => { e.preventDefault(); set({ q: text.trim() }); }} role="search">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-muted" aria-hidden />

@@ -21,7 +21,7 @@ export default function Profile() {
       {isSeller && !seller && <BecomeSeller />}
       <PrefsCard />
       <Card className="p-5 space-y-3">
-        <h2 className="font-bold text-forest-900">{t('profile.account')}</h2>
+        <h2 className="t-h3 text-forest-900">{t('profile.account')}</h2>
         <Link to="/saved" className="block text-sm font-semibold text-forest-800 hover:underline">{t('nav.saved')}</Link>
         <Link to="/orders" className="block text-sm font-semibold text-forest-800 hover:underline">{t('nav.orders')}</Link>
         <PasswordReset />
@@ -105,7 +105,7 @@ function SellerCard() {
   return (
     <Card className="p-5">
       <div className="flex items-start justify-between gap-3 mb-4">
-        <div><h2 className="font-bold text-forest-900">{type === 'supplier' ? t('profile.business') : t('profile.farm')}</h2><p className="text-xs text-muted">{t('profile.publicNote')}</p></div>
+        <div><h2 className="t-h3 text-forest-900">{type === 'supplier' ? t('profile.business') : t('profile.farm')}</h2><p className="text-xs text-muted">{t('profile.publicNote')}</p></div>
         <Link to={'/seller/' + seller.id} className="text-sm font-semibold text-leaf-600 inline-flex items-center gap-1 shrink-0"><Store className="h-4 w-4" />{t('profile.viewPublic')}</Link>
       </div>
       <div className="rounded-2xl bg-sand/60 p-4 mb-4">
@@ -151,7 +151,7 @@ function BecomeSeller() {
   };
   return (
     <Card className="p-5">
-      <h2 className="font-bold text-forest-900">{t('profile.becomeSeller')}</h2>
+      <h2 className="t-h3 text-forest-900">{t('profile.becomeSeller')}</h2>
       <p className="text-sm text-muted mt-1">{t('profile.becomeSellerText')}</p>
       {!type ? (
         <div className="mt-4 grid grid-cols-2 gap-2">

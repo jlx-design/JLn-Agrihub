@@ -2,7 +2,7 @@
 @source "./";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --color-forest-950: #0b2716;
   --color-forest-900: #123d24;
@@ -36,7 +36,35 @@ html { -webkit-tap-highlight-color: transparent; }
 body {
   @apply bg-cream text-ink font-sans antialiased;
   min-height: 100dvh;
+  font-size: 0.9375rem; /* 15px body */
+  line-height: 1.55;
+  font-feature-settings: "cv11", "ss01";
+  text-rendering: optimizeLegibility;
 }
+
+/* ---------- Typography system ----------
+   One family (Inter). Sizes scale smoothly with clamp() from 360px phones to 1280px desktops.
+   display  : hero headline           28 → 48px, 700, lh 1.12
+   h1       : page titles             24 → 32px, 700, lh 1.2
+   h2       : section titles          20 → 26px, 700, lh 1.25
+   h3       : card / block titles     16 → 17px, 600, lh 1.35
+   lead     : intro paragraphs        15 → 17px, 400, lh 1.6
+   body     : default text            15px,      400, lh 1.55
+   small    : secondary text          13 → 14px, 400, lh 1.5
+   caption  : labels, meta            12px,      500, lh 1.4
+*/
+h1, h2, h3, h4 { letter-spacing: -0.015em; text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+.t-display { font-size: clamp(1.625rem, 1.15rem + 2.5vw, 3rem); line-height: 1.12; font-weight: 700; letter-spacing: -0.025em; text-wrap: balance; }
+.t-h1 { font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem); line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+.t-h2 { font-size: clamp(1.25rem, 1.1rem + 0.65vw, 1.625rem); line-height: 1.25; font-weight: 700; letter-spacing: -0.018em; text-wrap: balance; }
+.t-h3 { font-size: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem); line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; }
+.t-lead { font-size: clamp(0.9375rem, 0.9rem + 0.25vw, 1.0625rem); line-height: 1.6; font-weight: 400; }
+.t-small { font-size: clamp(0.8125rem, 0.8rem + 0.08vw, 0.875rem); line-height: 1.5; }
+.t-caption { font-size: 0.75rem; line-height: 1.4; font-weight: 500; letter-spacing: 0.005em; }
+.t-eyebrow { font-size: 0.6875rem; line-height: 1.3; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+button, .btn-label { letter-spacing: -0.005em; }
+input::placeholder, textarea::placeholder { opacity: 1; }
 :focus-visible { outline: 3px solid var(--color-gold-400); outline-offset: 2px; border-radius: 6px; }
 input, select, textarea, button { font: inherit; }
 
@@ -47,9 +75,9 @@ input, select, textarea, button { font: inherit; }
 .has-bottom-nav { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
 @media (min-width: 1024px) { .has-bottom-nav { padding-bottom: 0; } }
 
-.prose-agri h2 { @apply text-lg font-bold text-forest-900 mt-6 mb-2; }
+.prose-agri h2 { @apply text-lg font-bold text-forest-900 mt-6 mb-2 leading-snug; }
 .prose-agri h3 { @apply text-base font-bold text-forest-900 mt-4 mb-1; }
-.prose-agri p { @apply mb-3 leading-relaxed text-ink/90; }
+.prose-agri p { @apply mb-3 text-[15px] leading-[1.7] text-ink/90; }
 .prose-agri ul { @apply list-disc pl-5 mb-3 space-y-1; }
 .prose-agri ol { @apply list-decimal pl-5 mb-3 space-y-1; }
 .prose-agri strong { @apply font-semibold text-forest-900; }

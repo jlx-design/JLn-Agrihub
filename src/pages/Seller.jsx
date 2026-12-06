@@ -40,7 +40,7 @@ export default function SellerPage({ params }) {
         <div className="p-5 -mt-12 sm:-mt-14">
           <Avatar src={s.photo_url} name={s.name} size={88} className="ring-4 ring-white" />
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-extrabold text-forest-900">{s.name}</h1>
+            <h1 className="t-h1 text-forest-900">{s.name}</h1>
             <Verified status={s.verification_status} />
           </div>
           {s.review_count > 0 && <div className="mt-1"><Stars value={s.rating} count={s.review_count} /></div>}
@@ -71,9 +71,9 @@ export default function SellerPage({ params }) {
           <a className="block px-4 py-2 text-xs font-semibold text-leaf-600" target="_blank" rel="noreferrer" href={`https://www.openstreetmap.org/?mlat=${s.latitude}&mlon=${s.longitude}#map=14/${s.latitude}/${s.longitude}`}>{t('seller.openMap')}</a>
         </Card>
       )}
-      <h2 className="text-xl font-extrabold text-forest-900 mt-8 mb-4">{t('seller.listings', { n: items.length })}</h2>
+      <h2 className="t-h2 text-forest-900 mt-8 mb-4">{t('seller.listings', { n: items.length })}</h2>
       {items.length ? <ProductGrid items={items} /> : <Card><Empty icon={Store} title={t('seller.noListings')} /></Card>}
-      <h2 className="text-xl font-extrabold text-forest-900 mt-8 mb-4">{t('seller.reviews', { n: reviews.length })}</h2>
+      <h2 className="t-h2 text-forest-900 mt-8 mb-4">{t('seller.reviews', { n: reviews.length })}</h2>
       {reviews.length === 0 ? <p className="text-sm text-muted">{t('seller.noReviews')}</p> : (
         <div className="grid gap-3 sm:grid-cols-2">{reviews.map((r) => (
           <Card key={r.id} className="p-4"><div className="flex items-center justify-between gap-2"><span className="font-semibold text-forest-900">{r.author_name}</span><Stars value={r.rating} size={13} /></div>{r.comment && <p className="text-sm text-ink/80 mt-1">{r.comment}</p>}<p className="text-xs text-muted mt-1">{date(r.created_at)}</p></Card>

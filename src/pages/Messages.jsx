@@ -50,7 +50,7 @@ export default function Messages({ params, query }) {
     <div className="max-w-5xl mx-auto px-4 pt-5">
       <div className={cx('grid gap-4 md:grid-cols-[320px_1fr]', other ? '' : '')}>
         <div className={cx(other && 'hidden md:block')}>
-          <h1 className="text-2xl font-extrabold text-forest-900 mb-4">{t('messages.title')}</h1>
+          <h1 className="t-h1 text-forest-900 mb-4">{t('messages.title')}</h1>
           <ErrorBox error={error} onRetry={load} />
           {!convos ? <Loading /> : convos.length === 0 ? (
             <Card><Empty icon={MessageCircle} title={t('messages.none')} text={t('messages.noneText')} /></Card>

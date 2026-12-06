@@ -16,7 +16,7 @@ export default function Admin({ params }) {
   const tabs = ['overview', 'verify', 'users', 'listings', 'orders', 'categories', 'content', 'translations', 'audit'].map((v) => ({ value: v, label: t('admin.tab.' + v) }));
   return (
     <div className="max-w-6xl mx-auto px-4 pt-5">
-      <h1 className="text-2xl font-extrabold text-forest-900 mb-4 flex items-center gap-2"><ShieldCheck className="h-6 w-6 text-leaf-600" />{t('admin.title')}</h1>
+      <h1 className="t-h1 text-forest-900 mb-4 flex items-center gap-2"><ShieldCheck className="h-6 w-6 text-leaf-600" />{t('admin.title')}</h1>
       <Tabs tabs={tabs} value={tab} onChange={(v) => navigate(v === 'overview' ? '/admin' : '/admin/' + v, { replace: true })} />
       {tab === 'overview' && <Overview />}
       {tab === 'verify' && <Verify />}
@@ -57,7 +57,7 @@ function Overview() {
         <Stat label={t('admin.completedOrders')} value={data.completed_enquiries} icon={ClipboardList} />
       </div>
       <Card className="p-5">
-        <h2 className="font-bold text-forest-900 mb-3">{t('admin.byStatus')}</h2>
+        <h2 className="t-h3 text-forest-900 mb-3">{t('admin.byStatus')}</h2>
         {Object.keys(data.by_status || {}).length === 0 ? <p className="text-sm text-muted">{t('admin.noOrders')}</p> : (
           <div className="space-y-2">{STATUSES.filter((s) => data.by_status[s]).map((s) => (
             <div key={s} className="flex items-center gap-3"><div className="w-40"><StatusBadge status={s} /></div><div className="flex-1 h-2.5 rounded-full bg-sand"><div className="h-2.5 rounded-full bg-leaf-500" style={{ width: (data.by_status[s] / data.enquiries) * 100 + '%' }} /></div><span className="text-sm font-semibold w-8 text-right">{data.by_status[s]}</span></div>
@@ -252,7 +252,7 @@ function CategoriesTab() {
         </div>
       ))}</Card>
       <Card className="p-4">
-        <h2 className="font-bold text-forest-900 mb-3">{t('admin.addCategory')}</h2>
+        <h2 className="t-h3 text-forest-900 mb-3">{t('admin.addCategory')}</h2>
         <form onSubmit={add} className="grid sm:grid-cols-5 gap-2 items-end">
           <Field label="ID" hint={t('admin.catIdHint')} className="sm:col-span-2"><Input value={v.id} onChange={(e) => setV({ ...v, id: e.target.value.toLowerCase() })} placeholder="e.g. spices" /></Field>
           <Field label={t('listing.type')}><Select value={v.kind} onChange={(e) => setV({ ...v, kind: e.target.value })}><option value="product">{t('listing.kind.product')}</option><option value="service">{t('listing.kind.service')}</option></Select></Field>

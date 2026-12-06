@@ -109,13 +109,13 @@ export function OrderDetail({ params }) {
               <div><dt className="text-muted text-xs">{t('order.quantity')}</dt><dd className="font-semibold">{num(o.quantity)} {o.unit}</dd></div>
               <div><dt className="text-muted text-xs">{t('order.listedPrice')}</dt><dd className="font-semibold">{money(o.unit_price)} / {o.unit}</dd></div>
               {o.agreed_price != null && <div><dt className="text-muted text-xs">{t('order.agreedPrice')}</dt><dd className="font-semibold text-leaf-600">{money(o.agreed_price)} / {o.unit}</dd></div>}
-              <div><dt className="text-muted text-xs">{t('order.estTotal')}</dt><dd className="font-extrabold text-forest-900">{money(price * Number(o.quantity))}</dd></div>
+              <div><dt className="text-muted text-xs">{t('order.estTotal')}</dt><dd className="t-h3 text-forest-900">{money(price * Number(o.quantity))}</dd></div>
             </dl>
             <div className="mt-3 rounded-xl bg-sand/60 p-3 text-xs text-muted flex gap-2"><Info className="h-4 w-4 shrink-0" />{t('order.notPaid')}</div>
           </Card>
 
           <Card className="p-4 space-y-2 text-sm">
-            <h2 className="font-bold text-forest-900 mb-1">{t('order.delivery')}</h2>
+            <h2 className="t-h3 text-forest-900 mb-1">{t('order.delivery')}</h2>
             <div className="flex gap-2">{o.delivery_method === 'delivery' ? <Truck className="h-4 w-4 text-muted" /> : <Store className="h-4 w-4 text-muted" />}{t('delivery.' + o.delivery_method)}</div>
             {o.delivery_address && <div className="flex gap-2"><MapPin className="h-4 w-4 text-muted shrink-0" />{o.delivery_address}</div>}
             {(o.preferred_date || o.delivery_slot) && <div className="flex gap-2"><CalendarDays className="h-4 w-4 text-muted" />{[o.preferred_date && date(o.preferred_date), o.delivery_slot && t('slot.' + o.delivery_slot)].filter(Boolean).join(' · ')}</div>}
@@ -126,7 +126,7 @@ export function OrderDetail({ params }) {
 
           {(moves.length > 0 || (amBuyer && ['pending', 'negotiating'].includes(o.status))) && (
             <Card className="p-4">
-              <h2 className="font-bold text-forest-900 mb-3">{t('order.actions')}</h2>
+              <h2 className="t-h3 text-forest-900 mb-3">{t('order.actions')}</h2>
               <div className="flex flex-wrap gap-2">
                 {moves.map((m) => (
                   <Button key={m} variant={['rejected', 'cancelled'].includes(m) ? 'outlineDanger' : m === 'negotiating' ? 'secondary' : 'primary'} onClick={() => setAct(m)}>{t('action.' + m)}</Button>
@@ -143,7 +143,7 @@ export function OrderDetail({ params }) {
         <div className="space-y-4">
           {other && <Button variant="secondary" className="w-full" onClick={() => navigate('/messages/' + other + '?order=' + o.id)}><MessageCircle className="h-5 w-5" />{amSeller ? t('order.messageBuyer') : t('order.messageSeller')}</Button>}
           <Card className="p-4">
-            <h2 className="font-bold text-forest-900 mb-3">{t('order.history')}</h2>
+            <h2 className="t-h3 text-forest-900 mb-3">{t('order.history')}</h2>
             <ol className="relative border-l-2 border-leaf-200 ml-2 space-y-4">
               {events.map((e) => (
                 <li key={e.id} className="pl-4 relative">
@@ -247,7 +247,7 @@ function ReviewBox({ o }) {
   const [busy, setBusy] = useState(false);
   useEffect(() => { q(neon.from('reviews').select('*').eq('enquiry_id', o.id).limit(1)).then((r) => setExisting(r[0] || null)).catch(() => setExisting(null)); }, [o.id]);
   if (existing === undefined) return null;
-  if (existing) return <Card className="p-4"><h2 className="font-bold text-forest-900">{t('review.yours')}</h2><div className="mt-1 text-gold-500 text-lg">{'★'.repeat(existing.rating)}<span className="text-line">{'★'.repeat(5 - existing.rating)}</span></div>{existing.comment && <p className="text-sm mt-1">{existing.comment}</p>}</Card>;
+  if (existing) return <Card className="p-4"><h2 className="t-h3 text-forest-900">{t('review.yours')}</h2><div className="mt-1 text-gold-500 text-lg">{'★'.repeat(existing.rating)}<span className="text-line">{'★'.repeat(5 - existing.rating)}</span></div>{existing.comment && <p className="text-sm mt-1">{existing.comment}</p>}</Card>;
   const save = async () => {
     if (!rating) return toast(t('review.pick'), 'error');
     setBusy(true);
@@ -255,7 +255,7 @@ function ReviewBox({ o }) {
   };
   return (
     <Card className="p-4">
-      <h2 className="font-bold text-forest-900">{t('review.title')}</h2>
+      <h2 className="t-h3 text-forest-900">{t('review.title')}</h2>
       <div className="flex gap-1 mt-2" role="radiogroup" aria-label={t('review.title')}>
         {[1, 2, 3, 4, 5].map((i) => <button key={i} type="button" role="radio" aria-checked={rating === i} onClick={() => setRating(i)} className={cx('text-3xl leading-none', i <= rating ? 'text-gold-400' : 'text-line')} aria-label={i + ' / 5'}>★</button>)}
       </div>

@@ -12,7 +12,7 @@ export default function LanguageGate() {
     <div className="fixed inset-0 z-[70] bg-forest-900 hero-pattern text-cream overflow-y-auto" role="dialog" aria-modal="true" aria-label={t('gate.title')}>
       <div className="min-h-full max-w-md mx-auto px-5 py-8 flex flex-col">
         <Logo size={44} light />
-        <h1 className="mt-8 text-3xl font-extrabold">{t('gate.title')}</h1>
+        <h1 className="t-h1 mt-8">{t('gate.title')}</h1>
         <p className="text-cream/80 mt-1">{t('gate.subtitle')}</p>
         <div className="mt-6 space-y-2 flex-1">
           {LANGUAGES.map((l) => (

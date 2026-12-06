@@ -88,16 +88,16 @@ export function ProductCard({ p }) {
         {p.kind === 'service' && <span className="absolute left-2 top-2 rounded-full bg-gold-400 text-forest-950 text-[11px] font-semibold px-2 py-0.5">{t('product.service')}</span>}
       </div>
       <div className="p-3">
-        <div className="font-bold text-forest-900 leading-snug line-clamp-2 min-h-[2.5rem]">{p.name}</div>
+        <h3 className="text-[14px] sm:text-[15px] font-semibold text-forest-900 leading-snug line-clamp-2 min-h-[2.6em]">{p.name}</h3>
         <div className="mt-1 flex items-baseline gap-1">
-          <span className="font-extrabold text-forest-800">{money(p.price)}</span>
+          <span className="text-[15px] font-bold text-forest-800 tabular-nums">{money(p.price)}</span>
           <span className="text-xs text-muted">/ {t('unit.' + p.unit) === 'unit.' + p.unit ? p.unit : t('unit.' + p.unit)}</span>
         </div>
         <div className="mt-1.5 flex items-center gap-1 text-xs text-muted min-w-0">
           <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden /><span className="truncate">{p.region || p.seller?.region}</span>
         </div>
         {p.seller && (
-          <div className="mt-1 flex items-center gap-1.5 text-xs text-forest-800 min-w-0">
+          <div className="mt-0.5 flex items-center gap-1.5 text-xs font-medium text-forest-800 min-w-0">
             <span className="truncate font-semibold">{p.seller.name}</span><Verified status={p.seller.verification_status} compact />
           </div>
         )}
@@ -141,7 +141,7 @@ export function FarmerCard({ s }) {
         <div className="absolute -bottom-6 left-4"><Avatar src={s.photo_url} name={s.name} size={52} className="ring-4 ring-white" /></div>
       </div>
       <div className="p-4 pt-8">
-        <div className="flex items-center gap-1.5 min-w-0"><h3 className="font-bold text-forest-900 truncate">{s.name}</h3><Verified status={s.verification_status} compact /></div>
+        <div className="flex items-center gap-1.5 min-w-0"><h3 className="t-h3 text-forest-900 truncate">{s.name}</h3><Verified status={s.verification_status} compact /></div>
         <p className="text-xs text-muted mt-0.5 flex items-center gap-1"><MapPin className="h-3 w-3" />{s.location_label || s.region}</p>
         {(s.farm_types?.length > 0 || s.services?.length > 0) && <p className="text-xs text-muted mt-1 truncate">{(s.farm_types?.length ? s.farm_types.map((x) => t('farmType.' + x)) : s.services).join(' · ')}</p>}
         {s.bio && <p className="text-[13px] text-ink/75 mt-1.5 line-clamp-2">{s.bio}</p>}

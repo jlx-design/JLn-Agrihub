@@ -62,7 +62,7 @@ export default function SearchPage({ query }) {
                 {show('suppliers') && res.suppliers.length > 0 && <Block title={t('search.suppliers')} icon={Wrench}><SellerList items={res.suppliers} /></Block>}
                 {show('articles') && res.articles.length > 0 && (
                   <Block title={t('search.learning')} icon={BookOpen}>
-                    <div className="grid gap-3 sm:grid-cols-2">{res.articles.map((a) => <Link key={a.slug} to={'/academy/' + a.slug}><Card className="p-4 hover:bg-leaf-50"><div className="text-[11px] font-semibold uppercase text-leaf-600">{t('acat.' + a.category)}</div><div className="font-bold text-forest-900">{a.title}</div><p className="text-sm text-muted line-clamp-2">{a.summary}</p></Card></Link>)}</div>
+                    <div className="grid gap-3 sm:grid-cols-2">{res.articles.map((a) => <Link key={a.slug} to={'/academy/' + a.slug}><Card className="p-4 hover:bg-leaf-50"><div className="text-[11px] font-semibold uppercase text-leaf-600">{t('acat.' + a.category)}</div><div className="t-h3 text-forest-900">{a.title}</div><p className="text-sm text-muted line-clamp-2">{a.summary}</p></Card></Link>)}</div>
                   </Block>
                 )}
               </div>
@@ -74,7 +74,7 @@ export default function SearchPage({ query }) {
 }
 
 function Block({ title, icon: Icon, children }) {
-  return <section><h2 className="font-extrabold text-forest-900 text-lg mb-3 flex items-center gap-2"><Icon className="h-5 w-5 text-leaf-600" />{title}</h2>{children}</section>;
+  return <section><h2 className="t-h3 text-forest-900 mb-3 flex items-center gap-2"><Icon className="h-5 w-5 text-leaf-600" />{title}</h2>{children}</section>;
 }
 
 function SellerList({ items }) {

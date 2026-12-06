@@ -57,7 +57,7 @@ export function LanguagePicker({ compact, className }) {
       <Globe className="h-4 w-4 absolute left-2.5 text-current opacity-70 pointer-events-none" aria-hidden />
       <span className="sr-only">{t('nav.language')}</span>
       <select value={lang} onChange={(e) => change(e.target.value)}
-        className={cx('appearance-none bg-transparent border border-current/20 rounded-full pl-8 pr-3 h-9 text-sm font-semibold cursor-pointer', compact && 'w-[7.5rem]')}>
+        className={cx('appearance-none bg-transparent border border-current/20 rounded-full pl-8 pr-3 h-9 text-[13px] font-medium cursor-pointer', compact && 'w-[7.5rem]')}>
         {LANGUAGES.map((l) => <option key={l.code} value={l.code} className="text-ink">{l.native}</option>)}
       </select>
     </label>
@@ -80,9 +80,9 @@ export default function Layout({ children }) {
     { to: '/market', label: t('nav.marketplace') },
     { to: '/farmers', label: t('nav.farmers') },
     { to: '/academy', label: t('nav.academy') },
-    { to: '/insights', label: t('nav.insights') },
-    { to: '/about', label: t('nav.about') },
-    { to: '/contact', label: t('nav.contact') },
+    { to: '/insights', label: t('nav.weather'), wide: true },
+    { to: '/about', label: t('nav.about'), wide: 'xxl' },
+    { to: '/contact', label: t('nav.contact'), wide: 'xxl' },
   ];
   const bottom = [
     { to: '/', label: t('nav.home'), icon: Home },
@@ -98,10 +98,10 @@ export default function Layout({ children }) {
       {!hideChrome && (
         <header className="sticky top-0 z-40 bg-cream/90 backdrop-blur border-b border-line/60">
           <div className="max-w-6xl mx-auto px-4 h-16 flex items-center gap-3">
-            <Link to="/" aria-label={BRAND.name}><Logo size={36} /></Link>
-            <nav className="hidden lg:flex items-center gap-1 ml-6" aria-label="Main">
+            <Link to="/" aria-label={BRAND.name} className="shrink-0"><Logo size={34} className="whitespace-nowrap" /></Link>
+            <nav className="hidden lg:flex items-center gap-0.5 ml-4 min-w-0" aria-label="Main">
               {publicNav.map((n) => (
-                <Link key={n.to} to={n.to} className={cx('px-3 h-9 inline-flex items-center rounded-full text-sm font-semibold transition', active(n.to) ? 'bg-leaf-100 text-forest-900' : 'text-muted hover:text-forest-900')}>{n.label}</Link>
+                <Link key={n.to} to={n.to} className={cx('px-3 h-9 items-center rounded-full text-[14px] font-medium whitespace-nowrap transition', n.wide === 'xxl' ? 'hidden 2xl:inline-flex' : n.wide ? 'hidden xl:inline-flex' : 'inline-flex', active(n.to) ? 'bg-leaf-100 text-forest-900 font-semibold' : 'text-muted hover:text-forest-900')}>{n.label}</Link>
               ))}
             </nav>
             <div className="flex-1" />
@@ -126,16 +126,16 @@ export default function Layout({ children }) {
               <LanguagePicker />
               {user ? (
                 <>
-                  {isSeller && <Link to="/farm" className="px-3 h-9 inline-flex items-center rounded-full text-sm font-semibold hover:bg-sand">{profile?.role === 'supplier' ? t('nav.myBusiness') : t('nav.myFarm')}</Link>}
-                  <Link to="/orders" className="px-3 h-9 inline-flex items-center rounded-full text-sm font-semibold hover:bg-sand">{t('nav.orders')}</Link>
-                  <Link to="/messages" className="relative px-3 h-9 inline-flex items-center rounded-full text-sm font-semibold hover:bg-sand">{t('nav.messages')}{counts.messages > 0 && <span className="ml-1.5 rounded-full bg-gold-400 text-[11px] px-1.5">{counts.messages}</span>}</Link>
-                  {isAdmin && <Link to="/admin" className="px-3 h-9 inline-flex items-center rounded-full text-sm font-semibold hover:bg-sand">{t('nav.admin')}</Link>}
+                  {isSeller && <Link to="/farm" className="px-3 h-9 inline-flex items-center rounded-full text-[14px] font-medium whitespace-nowrap hover:bg-sand">{profile?.role === 'supplier' ? t('nav.myBusiness') : t('nav.myFarm')}</Link>}
+                  <Link to="/orders" className="px-3 h-9 inline-flex items-center rounded-full text-[14px] font-medium whitespace-nowrap hover:bg-sand">{t('nav.orders')}</Link>
+                  <Link to="/messages" className="relative px-3 h-9 inline-flex items-center rounded-full text-[14px] font-medium whitespace-nowrap hover:bg-sand">{t('nav.messages')}{counts.messages > 0 && <span className="ml-1.5 rounded-full bg-gold-400 text-[11px] px-1.5">{counts.messages}</span>}</Link>
+                  {isAdmin && <Link to="/admin" className="px-3 h-9 inline-flex items-center rounded-full text-[14px] font-medium whitespace-nowrap hover:bg-sand">{t('nav.admin')}</Link>}
                   <Link to="/profile" aria-label={t('nav.profile')}><Avatar src={profile?.avatar_url} name={profile?.full_name || user.name} size={36} /></Link>
                 </>
               ) : (
                 <>
-                  <Link to="/signin" className="px-4 h-10 inline-flex items-center rounded-xl text-sm font-semibold hover:bg-sand">{t('nav.signIn')}</Link>
-                  <Link to="/signup" className="px-4 h-10 inline-flex items-center rounded-xl text-sm font-semibold bg-forest-800 text-cream hover:bg-forest-700">{t('nav.join')}</Link>
+                  <Link to="/signin" className="px-3.5 h-10 inline-flex items-center rounded-xl text-[14px] font-semibold whitespace-nowrap hover:bg-sand">{t('nav.signIn')}</Link>
+                  <Link to="/signup" className="px-4 h-10 inline-flex items-center rounded-xl text-[14px] font-semibold whitespace-nowrap bg-forest-800 text-cream hover:bg-forest-700">{t('nav.join')}</Link>
                 </>
               )}
             </div>
@@ -159,7 +159,7 @@ export default function Layout({ children }) {
               </Link>
             )}
             <nav className="flex flex-col gap-1" aria-label="Menu">
-              {publicNav.map((n) => <Link key={n.to} to={n.to} className={cx('px-3 py-3 rounded-xl font-semibold', active(n.to) ? 'bg-white/15' : 'hover:bg-white/10')}>{n.label}</Link>)}
+              {publicNav.map((n) => <Link key={n.to} to={n.to} className={cx('px-3 py-3 rounded-xl text-[15px] font-medium', active(n.to) ? 'bg-white/15 font-semibold' : 'hover:bg-white/10')}>{n.label}</Link>)}
               {user && <>
                 <div className="h-px bg-white/15 my-2" />
                 {isSeller && <Link to="/farm" className="px-3 py-3 rounded-xl font-semibold hover:bg-white/10">{profile?.role === 'supplier' ? t('nav.myBusiness') : t('nav.myFarm')}</Link>}

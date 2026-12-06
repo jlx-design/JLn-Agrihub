@@ -72,8 +72,8 @@ export default function Welcome({ query }) {
 
       {step === 1 ? (
         <div className="mt-8">
-          <h1 className="text-3xl font-extrabold text-forest-900 tracking-tight">{t('welcome.title')}</h1>
-          <p className="text-muted mt-1">{t('welcome.subtitle')}</p>
+          <h1 className="t-h1 text-forest-900">{t('welcome.title')}</h1>
+          <p className="t-small text-muted mt-1.5">{t('welcome.subtitle')}</p>
           <div className="mt-6 space-y-3">
             {roles.map((r) => (
               <button key={r.id} onClick={() => setRole(r.id)} aria-pressed={role === r.id}
@@ -88,7 +88,7 @@ export default function Welcome({ query }) {
       ) : (
         <form onSubmit={finish} className="mt-8 space-y-4" noValidate>
           <button type="button" onClick={() => setStep(1)} className="inline-flex items-center gap-1 text-sm font-semibold text-leaf-600"><ArrowLeft className="h-4 w-4" />{t('welcome.changeRole')}</button>
-          <h1 className="text-2xl font-extrabold text-forest-900">{t('welcome.details')}</h1>
+          <h1 className="t-h1 text-forest-900">{t('welcome.details')}</h1>
           <Field label={t('form.fullName')} error={errs.full_name} required><Input value={v.full_name} onChange={(e) => setV({ ...v, full_name: e.target.value })} autoComplete="name" /></Field>
           <div className="grid sm:grid-cols-2 gap-3">
             <Field label={t('form.phone')} hint={t('welcome.phoneHint')} error={errs.phone}><Input type="tel" value={v.phone} onChange={(e) => setV({ ...v, phone: e.target.value })} autoComplete="tel" /></Field>
@@ -102,7 +102,7 @@ export default function Welcome({ query }) {
           )}
           {seller && (
             <div className="rounded-3xl bg-white border border-line p-4 sm:p-5">
-              <h2 className="font-bold text-forest-900 mb-3">{role === 'supplier' ? t('welcome.businessDetails') : t('welcome.farmDetails')}</h2>
+              <h2 className="t-h3 text-forest-900 mb-3">{role === 'supplier' ? t('welcome.businessDetails') : t('welcome.farmDetails')}</h2>
               <SellerFields v={{ ...sv, region: sv.region || v.region }} set={(p) => setSv({ ...sv, ...p })} type={role}
                 errs={{ name: errs.s_name, region: errs.s_region, contact_phone: errs.s_contact_phone }} />
             </div>

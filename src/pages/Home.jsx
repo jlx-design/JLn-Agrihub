@@ -13,10 +13,10 @@ function SearchBar() {
   const [v, setV] = useState('');
   return (
     <form onSubmit={(e) => { e.preventDefault(); navigate('/search?q=' + encodeURIComponent(v.trim())); }} className="relative" role="search">
-      <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-forest-700" aria-hidden />
+      <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-forest-700" aria-hidden />
       <input value={v} onChange={(e) => setV(e.target.value)} placeholder={t('home.searchPlaceholder')} aria-label={t('nav.search')}
-        className="w-full h-12 rounded-full bg-white border border-white pl-12 pr-24 text-[15px] text-ink placeholder:text-ink/60 shadow-card outline-none focus:ring-2 focus:ring-gold-400" />
-      <button className="absolute right-1.5 top-1/2 -translate-y-1/2 h-9 px-4 rounded-full bg-forest-800 text-cream text-sm font-semibold">{t('common.search')}</button>
+        className="w-full h-12 rounded-full bg-white border border-white pl-11 pr-[6.25rem] text-[15px] leading-[3rem] text-ink placeholder:text-ink/55 placeholder:truncate text-ellipsis shadow-card outline-none focus:ring-2 focus:ring-gold-400" />
+      <button className="absolute right-1.5 top-1/2 -translate-y-1/2 h-9 px-4 rounded-full bg-forest-800 text-cream text-[13px] font-semibold leading-none whitespace-nowrap">{t('common.search')}</button>
     </form>
   );
 }
@@ -25,12 +25,12 @@ function Section({ title, subtitle, link, linkLabel, children, className }) {
   const t = useT();
   return (
     <section className={'max-w-6xl mx-auto px-4 ' + (className || 'mt-9')}>
-      <div className="flex items-end justify-between gap-3 mb-4">
+      <div className="flex items-end justify-between gap-4 mb-4">
         <div className="min-w-0">
-          <h2 className="text-xl sm:text-2xl font-extrabold text-forest-900 tracking-tight">{title}</h2>
-          {subtitle && <p className="text-[13px] sm:text-sm text-muted mt-0.5">{subtitle}</p>}
+          <h2 className="t-h2 text-forest-900">{title}</h2>
+          {subtitle && <p className="t-small text-muted mt-1">{subtitle}</p>}
         </div>
-        {link && <Link to={link} className="text-sm font-semibold text-leaf-600 inline-flex items-center gap-1 shrink-0">{linkLabel || t('common.seeAll')}<ArrowRight className="h-4 w-4" /></Link>}
+        {link && <Link to={link} className="shrink-0 inline-flex items-center gap-1 pb-0.5 text-[13px] sm:text-sm font-semibold leading-none whitespace-nowrap text-leaf-600 hover:text-forest-800">{linkLabel || t('common.seeAll')}<ArrowRight className="h-4 w-4" /></Link>}
       </div>
       {children}
     </section>
@@ -70,7 +70,7 @@ export default function Home() {
       {user && profile && (
         <section className="max-w-6xl mx-auto px-4 pt-4">
           <div className="flex items-center justify-between gap-3">
-            <div className="min-w-0"><p className="text-xs text-muted">{t('home.welcomeBack')}</p><p className="font-bold text-forest-900 truncate">{t('home.hello', { name: firstName })}</p></div>
+            <div className="min-w-0"><p className="t-caption text-muted">{t('home.welcomeBack')}</p><p className="t-h3 text-forest-900 truncate">{t('home.hello', { name: firstName })}</p></div>
             <div className="flex gap-2 overflow-x-auto no-scrollbar">
               {(isSeller ? [
                 { to: '/farm/listings/new', icon: Plus, label: t('quick.addListing') },
@@ -81,7 +81,7 @@ export default function Home() {
                 { to: '/saved', icon: Heart, label: t('quick.saved') },
                 { to: '/messages', icon: MessageCircle, label: t('quick.messages') },
               ]).map((a) => (
-                <Link key={a.to} to={a.to} className="shrink-0 inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-white border border-line text-xs font-semibold text-forest-900"><a.icon className="h-4 w-4 text-leaf-600" />{a.label}</Link>
+                <Link key={a.to} to={a.to} className="shrink-0 inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-white border border-line text-xs font-medium whitespace-nowrap text-forest-900"><a.icon className="h-4 w-4 text-leaf-600" />{a.label}</Link>
               ))}
             </div>
           </div>
@@ -93,14 +93,14 @@ export default function Home() {
         <div className="relative max-w-6xl mx-auto rounded-3xl overflow-hidden bg-forest-950">
           <img src={IMAGES.hero} alt={t('home.heroAlt')} className="absolute inset-0 h-full w-full object-cover" fetchpriority="high" />
           <div className="absolute inset-0 bg-gradient-to-t from-forest-950/95 via-forest-950/60 to-forest-950/30 sm:bg-gradient-to-r sm:from-forest-950/90 sm:via-forest-950/55 sm:to-transparent" />
-          <div className="relative px-5 sm:px-12 py-10 sm:py-16 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/90 bg-white/15 backdrop-blur px-3 py-1.5 rounded-full ring-1 ring-white/20"><Sprout className="h-3.5 w-3.5" />{t('home.badge')}</span>
-            <h1 className="mt-4 text-[28px] leading-[1.15] sm:text-5xl sm:leading-[1.08] font-extrabold tracking-tight text-white">{t('home.heroTitle')}</h1>
-            <p className="mt-3 text-[15px] sm:text-lg text-white/85 max-w-lg">{t('home.heroText')}</p>
-            <div className="mt-5 max-w-lg"><SearchBar /></div>
-            <div className="mt-4 grid grid-cols-2 sm:flex gap-2.5">
-              <LinkButton href="#/market" variant="gold" className="rounded-full">{t('home.explore')}<ArrowRight className="h-4 w-4" /></LinkButton>
-              <LinkButton href={user ? (isSeller ? '#/farm/listings/new' : '#/profile') : '#/signup?role=farmer'} variant="secondary" className="rounded-full bg-white/10 text-white border-white/35 hover:bg-white/20"><Sprout className="h-4 w-4" />{t('home.sellCta')}</LinkButton>
+          <div className="relative px-5 sm:px-12 py-9 sm:py-16 max-w-2xl">
+            <span className="t-caption inline-flex items-center gap-1.5 text-white/90 bg-white/15 backdrop-blur px-3 py-1.5 rounded-full ring-1 ring-white/20"><Sprout className="h-3.5 w-3.5" />{t('home.badge')}</span>
+            <h1 className="t-display mt-4 text-white">{t('home.heroTitle').split(/(?<=[.!?])\s+/).map((line) => <span key={line} className="block [text-wrap:balance]">{line}</span>)}</h1>
+            <p className="t-lead mt-3 text-white/85 max-w-[34rem]">{t('home.heroText')}</p>
+            <div className="mt-6 max-w-lg"><SearchBar /></div>
+            <div className="mt-4 flex flex-wrap gap-2.5">
+              <LinkButton href="#/market" variant="gold" className="rounded-full flex-1 sm:flex-none min-w-[11rem] h-11 px-5 text-sm">{t('home.explore')}<ArrowRight className="h-4 w-4" /></LinkButton>
+              <LinkButton href={user ? (isSeller ? '#/farm/listings/new' : '#/profile') : '#/signup?role=farmer'} variant="secondary" className="rounded-full flex-1 sm:flex-none min-w-[11rem] h-11 px-5 text-sm bg-white/10 text-white border-white/35 hover:bg-white/20"><Sprout className="h-4 w-4" />{t('home.sellCta')}</LinkButton>
             </div>
           </div>
         </div>
@@ -112,14 +112,14 @@ export default function Home() {
             <Link key={c.id} to={'/market?cat=' + c.id} className="group relative block aspect-[5/4] rounded-2xl overflow-hidden bg-sand">
               <Img src={c.image_url} alt={t('cat.' + c.id)} className="h-full w-full transition-transform duration-500 group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-              <span className="absolute inset-x-0 bottom-0 p-3 text-sm sm:text-[15px] font-bold text-white leading-tight">{t('cat.' + c.id)}</span>
+              <span className="absolute inset-x-0 bottom-0 p-3 text-[13px] sm:text-[15px] font-semibold text-white leading-snug">{t('cat.' + c.id)}</span>
             </Link>
           ))}
         </div>
         {otherCats.length > 0 && (
           <div className="mt-3 flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4">
             {otherCats.map((c) => (
-              <Link key={c.id} to={'/market?cat=' + c.id} className="shrink-0 inline-flex items-center gap-2 h-10 px-3.5 rounded-full bg-white border border-line text-sm font-semibold text-forest-900"><CatIcon name={c.icon} className="h-4 w-4 text-leaf-600" />{t('cat.' + c.id)}</Link>
+              <Link key={c.id} to={'/market?cat=' + c.id} className="shrink-0 inline-flex items-center gap-2 h-9 px-3.5 rounded-full bg-white border border-line text-[13px] font-medium whitespace-nowrap text-forest-900"><CatIcon name={c.icon} className="h-4 w-4 text-leaf-600" />{t('cat.' + c.id)}</Link>
             ))}
           </div>
         )}
@@ -135,14 +135,14 @@ export default function Home() {
           ].map((x) => (
             <div key={x.title} className="rounded-2xl bg-white border border-line/70 p-3.5 sm:p-4">
               <span className="h-9 w-9 rounded-xl bg-leaf-100 flex items-center justify-center mb-2"><x.icon className="h-[18px] w-[18px] text-forest-700" /></span>
-              <h3 className="text-sm font-bold text-forest-900">{x.title}</h3>
-              <p className="text-xs text-muted mt-1 leading-relaxed">{x.text}</p>
+              <h3 className="text-[14px] font-semibold leading-snug text-forest-900">{x.title}</h3>
+              <p className="t-caption font-normal text-muted mt-1 leading-relaxed">{x.text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <Section title={t('home.fresh')} subtitle={t('home.freshSub')} link="/market" linkLabel={t('home.browseMarket')}>
+      <Section title={t('home.fresh')} subtitle={t('home.freshSub')} link="/market">
         <ErrorBox error={error} onRetry={load} />
         {products === null ? <ProductSkeletons n={4} /> : products.length ? <ProductGrid items={products} /> : (
           <Card><Empty icon={Sprout} title={t('home.noProducts')} text={t('home.noProductsText')} action={<LinkButton href="#/signup?role=farmer">{t('home.beFirst')}</LinkButton>} /></Card>
@@ -169,14 +169,14 @@ export default function Home() {
             { icon: Coins, title: t('howO.3.title'), text: t('howO.3.text') },
           ].map((s, i) => (
             <Card key={s.title} className="p-4">
-              <div className="flex items-center gap-2.5 mb-2"><span className="h-9 w-9 rounded-xl bg-leaf-100 flex items-center justify-center"><s.icon className="h-[18px] w-[18px] text-forest-700" /></span><span className="text-xs font-semibold text-muted">{t('home.step', { n: i + 1 })}</span></div>
-              <h3 className="font-bold text-forest-900">{s.title}</h3>
-              <p className="text-[13px] text-muted mt-1">{s.text}</p>
+              <div className="flex items-center gap-2.5 mb-2"><span className="h-9 w-9 rounded-xl bg-leaf-100 flex items-center justify-center"><s.icon className="h-[18px] w-[18px] text-forest-700" /></span><span className="t-eyebrow text-muted">{t('home.step', { n: i + 1 })}</span></div>
+              <h3 className="t-h3 text-forest-900">{s.title}</h3>
+              <p className="t-small text-muted mt-1">{s.text}</p>
             </Card>
           ))}
         </div>
         <div className="mt-4 rounded-2xl bg-forest-800 text-cream px-5 sm:px-8 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div><h3 className="text-lg font-bold">{t('home.areYouFarmer')}</h3><p className="text-sm text-cream/80 mt-0.5">{t('home.areYouFarmerText')}</p></div>
+          <div><h3 className="t-h2 !text-lg sm:!text-xl">{t('home.areYouFarmer')}</h3><p className="t-small text-cream/80 mt-1">{t('home.areYouFarmerText')}</p></div>
           <LinkButton href={user ? '#/profile' : '#/signup?role=farmer'} variant="gold" className="shrink-0">{t('home.applyFarmer')}<ArrowRight className="h-4 w-4" /></LinkButton>
         </div>
       </Section>
@@ -188,7 +188,7 @@ export default function Home() {
               <Link key={a.slug} to={'/academy/' + a.slug}>
                 <Card className="p-4 h-full hover:bg-leaf-50 transition flex gap-3">
                   <span className="h-10 w-10 shrink-0 rounded-xl bg-gold-100 flex items-center justify-center"><GraduationCap className="h-5 w-5 text-gold-600" /></span>
-                  <div className="min-w-0"><span className="text-[11px] font-semibold uppercase tracking-wide text-leaf-600">{t('acat.' + a.category)}</span><h3 className="font-bold text-forest-900 leading-snug">{a.title}</h3><p className="text-[13px] text-muted mt-0.5 line-clamp-2">{a.summary}</p></div>
+                  <div className="min-w-0"><span className="t-eyebrow text-leaf-600">{t('acat.' + a.category)}</span><h3 className="t-h3 text-forest-900 mt-0.5">{a.title}</h3><p className="t-small text-muted mt-1 line-clamp-2">{a.summary}</p></div>
                 </Card>
               </Link>
             ))}
@@ -199,9 +199,9 @@ export default function Home() {
       <section id="about" className="mt-10 border-y border-line bg-leaf-50">
         <div className="max-w-6xl mx-auto px-4 py-10 grid gap-6 lg:grid-cols-[1fr_220px] lg:gap-12 items-start">
           <div>
-            <div className="flex items-center gap-2 text-leaf-600"><Sprout className="h-4 w-4" /><span className="text-xs font-bold uppercase tracking-wider">{t('story.kicker')}</span></div>
-            <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-forest-900 tracking-tight">{t('story.title')}</h2>
-            <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-ink/80">
+            <div className="flex items-center gap-2 text-leaf-600"><Sprout className="h-4 w-4" /><span className="t-eyebrow">{t('story.kicker')}</span></div>
+            <h2 className="t-h1 mt-3 text-forest-900 max-w-[24ch]">{t('story.title')}</h2>
+            <div className="mt-4 space-y-3 text-[15px] leading-[1.7] text-ink/80 max-w-[65ch]">
               <p>{t('story.p1', { name: FOUNDER_NAME })}</p>
               <p>{t('story.p2')}</p>
               <p>{t('story.p3')}</p>
@@ -209,15 +209,15 @@ export default function Home() {
           </div>
           <div className="max-w-[220px] rounded-3xl bg-white border border-line p-3 shadow-card">
             <Img src={IMAGES.founder} alt={FOUNDER_NAME} className="aspect-square w-full rounded-2xl" />
-            <p className="mt-3 px-1 font-bold text-forest-900 leading-tight">{FOUNDER_NAME}</p>
-            <p className="px-1 text-sm text-muted">{t('story.role')}</p>
+            <p className="mt-3 px-1 t-h3 text-forest-900">{FOUNDER_NAME}</p>
+            <p className="px-1 t-small text-muted">{t('story.role')}</p>
           </div>
         </div>
       </section>
 
       <section className="max-w-6xl mx-auto px-4 mt-9">
         <div className="rounded-3xl bg-gold-100 border border-gold-400/40 p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
-          <div><h2 className="text-xl font-extrabold text-forest-900">{t('home.contactTitle')}</h2><p className="text-sm text-ink/75 mt-1">{t('home.contactText')}</p></div>
+          <div><h2 className="t-h2 text-forest-900">{t('home.contactTitle')}</h2><p className="t-small text-ink/75 mt-1">{t('home.contactText')}</p></div>
           <div className="flex flex-wrap gap-2 shrink-0">
             <LinkButton href={'mailto:' + BRAND.email} variant="primary"><Mail className="h-4 w-4" />{t('contact.email')}</LinkButton>
             <LinkButton href="#/contact" variant="secondary">{t('nav.contact')}</LinkButton>

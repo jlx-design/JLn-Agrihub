@@ -78,7 +78,7 @@ export default function Cart() {
                         <span className="text-xs text-muted">{i.unit}</span>
                       </div>
                     </div>
-                    <div className="text-right"><div className="font-bold text-forest-900">{money(i.price * i.quantity)}</div><button onClick={() => remove(i.id)} className="mt-2 text-muted hover:text-red-600" aria-label={t('common.remove')}><Trash2 className="h-4 w-4" /></button></div>
+                    <div className="text-right"><div className="t-h3 text-forest-900">{money(i.price * i.quantity)}</div><button onClick={() => remove(i.id)} className="mt-2 text-muted hover:text-red-600" aria-label={t('common.remove')}><Trash2 className="h-4 w-4" /></button></div>
                   </li>
                 ))}
               </ul>

@@ -58,7 +58,7 @@ export default function Academy({ query }) {
     <div className="max-w-6xl mx-auto px-4 pt-5">
       <div className="rounded-3xl bg-forest-900 text-cream p-6 sm:p-8 hero-pattern mb-5">
         <GraduationCap className="h-9 w-9 text-gold-400" />
-        <h1 className="text-2xl sm:text-3xl font-extrabold mt-2">{t('academy.title')}</h1>
+        <h1 className="t-h1 mt-2">{t('academy.title')}</h1>
         <p className="text-cream/80 mt-1 max-w-xl">{t('academy.subtitle')}</p>
         <div className="relative mt-4 max-w-lg">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-muted" aria-hidden />
@@ -106,7 +106,7 @@ export function Article({ params }) {
       <PageHeader title="" back="/academy" />
       <div className="-mt-3">
         <span className="text-xs font-semibold uppercase tracking-wide text-leaf-600">{t('acat.' + a.category)}</span>
-        <h1 className="text-3xl font-extrabold text-forest-900 tracking-tight mt-1">{a.title}</h1>
+        <h1 className="t-h1 text-forest-900 mt-1">{a.title}</h1>
         <div className="text-sm text-muted mt-1">{date(a.updated_at)} · {t('academy.minutes', { n: a.read_minutes })}</div>
         {a.cover_url && <Img src={a.cover_url} className="mt-4 w-full h-56 rounded-3xl" />}
         {a.summary && <p className="mt-4 text-lg text-ink/85">{a.summary}</p>}

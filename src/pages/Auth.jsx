@@ -24,8 +24,8 @@ function Shell({ title, subtitle, children, footer }) {
           <div className="lg:ml-auto text-forest-900"><LanguagePicker compact /></div>
         </div>
         <div className="flex-1 flex flex-col justify-center w-full max-w-sm mx-auto py-8">
-          <h1 className="text-3xl font-extrabold text-forest-900 tracking-tight">{title}</h1>
-          {subtitle && <p className="text-muted mt-1">{subtitle}</p>}
+          <h1 className="t-h1 text-forest-900">{title}</h1>
+          {subtitle && <p className="t-small text-muted mt-1.5">{subtitle}</p>}
           <div className="mt-7">{children}</div>
           {footer && <div className="mt-6 text-sm text-center text-muted">{footer}</div>}
         </div>

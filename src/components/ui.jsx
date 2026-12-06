@@ -14,12 +14,12 @@ const BTN = {
   danger: 'bg-red-600 text-white hover:bg-red-700',
   outlineDanger: 'border border-red-200 text-red-700 bg-white hover:bg-red-50',
 };
-const SIZE = { sm: 'h-9 px-3 text-sm rounded-xl', md: 'h-11 px-4 text-[15px] rounded-xl', lg: 'h-13 px-6 text-base rounded-2xl', icon: 'h-10 w-10 rounded-full' };
+const SIZE = { sm: 'h-9 px-3.5 text-[13px] rounded-xl', md: 'h-11 px-4 text-sm rounded-xl', lg: 'h-12 px-5 text-[15px] rounded-xl', icon: 'h-10 w-10 rounded-full' };
 
 export function Button({ variant = 'primary', size = 'md', className, loading, disabled, children, type = 'button', ...rest }) {
   return (
     <button type={type} disabled={disabled || loading}
-      className={cx('inline-flex items-center justify-center gap-2 font-semibold transition active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none select-none', BTN[variant], SIZE[size], className)}
+      className={cx('inline-flex items-center justify-center gap-2 font-semibold leading-none whitespace-nowrap transition active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none select-none', BTN[variant], SIZE[size], className)}
       {...rest}>
       {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
       {children}
@@ -29,7 +29,7 @@ export function Button({ variant = 'primary', size = 'md', className, loading, d
 
 export function LinkButton({ variant = 'primary', size = 'md', className, children, ...rest }) {
   return (
-    <a className={cx('inline-flex items-center justify-center gap-2 font-semibold transition active:scale-[.98]', BTN[variant], SIZE[size], className)} {...rest}>
+    <a className={cx('inline-flex items-center justify-center gap-2 font-semibold leading-none whitespace-nowrap transition active:scale-[.98]', BTN[variant], SIZE[size], className)} {...rest}>
       {children}
     </a>
   );
@@ -39,7 +39,7 @@ export function Card({ className, children, ...rest }) {
   return <div className={cx('bg-white rounded-2xl shadow-card border border-line/60', className)} {...rest}>{children}</div>;
 }
 
-const inputBase = 'w-full rounded-xl border border-line bg-white px-3.5 text-[15px] text-ink placeholder:text-muted/70 focus:border-leaf-500 focus:ring-2 focus:ring-leaf-200 outline-none transition disabled:bg-sand';
+const inputBase = 'w-full rounded-xl border border-line bg-white px-3.5 text-[15px] leading-normal text-ink placeholder:text-muted focus:border-leaf-500 focus:ring-2 focus:ring-leaf-200 outline-none transition disabled:bg-sand';
 
 export function Input({ className, ...rest }) { return <input className={cx(inputBase, 'h-11', className)} {...rest} />; }
 export function Textarea({ className, rows = 4, ...rest }) { return <textarea rows={rows} className={cx(inputBase, 'py-2.5 leading-relaxed', className)} {...rest} />; }
@@ -50,7 +50,7 @@ export function Select({ className, children, ...rest }) {
 export function Field({ label, hint, error, required, children, className }) {
   return (
     <label className={cx('block', className)}>
-      {label && <span className="block text-sm font-semibold text-forest-900 mb-1.5">{label}{required && <span className="text-red-600"> *</span>}</span>}
+      {label && <span className="block text-sm font-medium text-forest-900 mb-1.5 leading-snug">{label}{required && <span className="text-red-600"> *</span>}</span>}
       {children}
       {error ? <span className="block text-sm text-red-600 mt-1" role="alert">{error}</span>
         : hint ? <span className="block text-xs text-muted mt-1">{hint}</span> : null}
@@ -63,7 +63,7 @@ const TONES = {
   red: 'bg-red-50 text-red-700', blue: 'bg-sky-50 text-sky-700', dark: 'bg-forest-900 text-cream',
 };
 export function Badge({ tone = 'green', className, children }) {
-  return <span className={cx('inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold', TONES[tone], className)}>{children}</span>;
+  return <span className={cx('inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold leading-5 whitespace-nowrap', TONES[tone], className)}>{children}</span>;
 }
 
 const STATUS_TONE = {
@@ -98,8 +98,8 @@ export function Empty({ icon: Icon, title, text, action }) {
   return (
     <div className="flex flex-col items-center text-center px-6 py-12">
       {Icon && <div className="h-16 w-16 rounded-full bg-leaf-100 flex items-center justify-center mb-4"><Icon className="h-8 w-8 text-forest-700" aria-hidden /></div>}
-      <h3 className="font-bold text-forest-900 text-lg">{title}</h3>
-      {text && <p className="text-muted text-sm mt-1 max-w-sm">{text}</p>}
+      <h3 className="t-h3 text-forest-900">{title}</h3>
+      {text && <p className="t-small text-muted mt-1.5 max-w-sm">{text}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>
   );
@@ -135,7 +135,7 @@ export function Logo({ size = 36, withText = true, light, className }) {
   return (
     <span className={cx('inline-flex items-center gap-2.5', className)}>
       <img src="icons/logo-192.webp" width={size} height={size} alt="" className="rounded-[22%] shadow-sm" style={{ width: size, height: size }} />
-      {withText && <span className={cx('font-extrabold tracking-tight leading-none', light ? 'text-cream' : 'text-forest-900')} style={{ fontSize: size * 0.5 }}>JLn <span className={light ? 'text-gold-400' : 'text-leaf-600'}>AgriHub</span></span>}
+      {withText && <span className={cx('font-bold tracking-tight leading-none', light ? 'text-cream' : 'text-forest-900')} style={{ fontSize: Math.round(size * 0.47), letterSpacing: '-0.02em' }}>JLn <span className={light ? 'text-gold-400' : 'text-leaf-600'}>AgriHub</span></span>}
     </span>
   );
 }
@@ -145,8 +145,8 @@ export function PageHeader({ title, subtitle, back, action }) {
     <div className="flex items-start gap-3 mb-5">
       {back && <button onClick={() => (history.length > 1 ? history.back() : (window.location.hash = back))} className="h-10 w-10 shrink-0 rounded-full bg-white border border-line flex items-center justify-center hover:bg-sand" aria-label="Back"><ChevronLeft className="h-5 w-5" /></button>}
       <div className="flex-1 min-w-0">
-        <h1 className="text-2xl font-extrabold text-forest-900 tracking-tight">{title}</h1>
-        {subtitle && <p className="text-muted text-sm mt-0.5">{subtitle}</p>}
+        {title && <h1 className="t-h1 text-forest-900">{title}</h1>}
+        {subtitle && <p className="t-small text-muted mt-1">{subtitle}</p>}
       </div>
       {action}
     </div>
@@ -158,7 +158,7 @@ export function Chips({ items, value, onChange, className }) {
     <div className={cx('flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 pb-1', className)}>
       {items.map((it) => (
         <button key={it.value} onClick={() => onChange(it.value)} aria-pressed={value === it.value}
-          className={cx('shrink-0 h-9 px-4 rounded-full text-sm font-semibold border transition inline-flex items-center gap-1.5',
+          className={cx('shrink-0 h-9 px-4 rounded-full text-[13px] font-medium whitespace-nowrap border transition inline-flex items-center gap-1.5',
             value === it.value ? 'bg-forest-800 text-cream border-forest-800' : 'bg-white text-forest-900 border-line hover:border-leaf-400')}>
           {it.icon}{it.label}
         </button>
@@ -172,7 +172,7 @@ export function Tabs({ tabs, value, onChange }) {
     <div className="flex gap-1 overflow-x-auto no-scrollbar bg-sand/70 p-1 rounded-2xl mb-5" role="tablist">
       {tabs.map((tb) => (
         <button key={tb.value} role="tab" aria-selected={value === tb.value} onClick={() => onChange(tb.value)}
-          className={cx('shrink-0 flex-1 min-w-max h-10 px-4 rounded-xl text-sm font-semibold transition inline-flex items-center justify-center gap-1.5',
+          className={cx('shrink-0 flex-1 min-w-max h-10 px-4 rounded-xl text-[13px] sm:text-sm font-semibold whitespace-nowrap transition inline-flex items-center justify-center gap-1.5',
             value === tb.value ? 'bg-white text-forest-900 shadow-sm' : 'text-muted hover:text-forest-900')}>
           {tb.label}{tb.count ? <span className="ml-1 rounded-full bg-gold-400 text-forest-950 text-[11px] px-1.5">{tb.count}</span> : null}
         </button>
@@ -195,7 +195,7 @@ export function Modal({ open, onClose, title, children, footer }) {
       <div className="absolute inset-0 bg-forest-950/50" onClick={onClose} />
       <div className="relative w-full sm:max-w-lg max-h-[92dvh] overflow-y-auto bg-cream rounded-t-3xl sm:rounded-3xl shadow-float fade-up safe-bottom">
         <div className="sticky top-0 bg-cream/95 backdrop-blur flex items-center justify-between px-5 pt-4 pb-3 border-b border-line/60 z-10">
-          <h2 className="font-bold text-lg text-forest-900">{title}</h2>
+          <h2 className="t-h3 text-forest-900">{title}</h2>
           <button onClick={onClose} className="h-9 w-9 rounded-full hover:bg-sand flex items-center justify-center" aria-label="Close"><X className="h-5 w-5" /></button>
         </div>
         <div className="px-5 py-4">{children}</div>
@@ -233,8 +233,8 @@ export function Stat({ label, value, icon: Icon, tone = 'green' }) {
       <div className="flex items-center gap-3">
         {Icon && <div className={cx('h-10 w-10 rounded-xl flex items-center justify-center', tone === 'gold' ? 'bg-gold-100 text-gold-600' : 'bg-leaf-100 text-forest-700')}><Icon className="h-5 w-5" aria-hidden /></div>}
         <div className="min-w-0">
-          <div className="text-xl font-extrabold text-forest-900 leading-tight">{value}</div>
-          <div className="text-xs text-muted truncate">{label}</div>
+          <div className="text-lg sm:text-xl font-bold text-forest-900 leading-tight tabular-nums truncate">{value}</div>
+          <div className="t-caption text-muted truncate">{label}</div>
         </div>
       </div>
     </Card>

@@ -11,7 +11,7 @@ export function About() {
     <div className="max-w-5xl mx-auto px-4 pt-5">
       <div className="grid gap-6 md:grid-cols-2 items-center">
         <div>
-          <h1 className="text-3xl font-extrabold text-forest-900 tracking-tight">{t('about.title')}</h1>
+          <h1 className="t-h1 text-forest-900">{t('about.title')}</h1>
           <p className="mt-2 text-gold-600 font-semibold">{t('brand.tagline')}</p>
           <p className="mt-4 text-ink/85 leading-relaxed">{t('about.p1')}</p>
           <p className="mt-3 text-ink/85 leading-relaxed">{t('about.p2')}</p>
@@ -25,7 +25,7 @@ export function About() {
           { icon: HandHeart, title: t('about.values'), text: t('about.valuesText') },
         ].map((x) => <Card key={x.title} className="p-5"><x.icon className="h-6 w-6 text-leaf-600" /><h2 className="font-bold text-forest-900 mt-2">{x.title}</h2><p className="text-sm text-muted mt-1">{x.text}</p></Card>)}
       </div>
-      <h2 className="text-xl font-extrabold text-forest-900 mt-10 mb-4">{t('about.who')}</h2>
+      <h2 className="text-xl font-bold text-forest-900 mt-10 mb-4">{t('about.who')}</h2>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[
           { icon: Sprout, title: t('welcome.farmer'), text: t('welcome.farmerText') },
@@ -61,7 +61,7 @@ export function Contact() {
         </Card>
       </div>
       <Card className="p-5 mt-3">
-        <h2 className="font-bold text-forest-900">{t('contact.faq')}</h2>
+        <h2 className="t-h3 text-forest-900">{t('contact.faq')}</h2>
         <dl className="mt-3 space-y-3 text-sm">
           {[1, 2, 3, 4].map((i) => <div key={i}><dt className="font-semibold text-forest-900">{t('faq.' + i + '.q')}</dt><dd className="text-muted mt-0.5">{t('faq.' + i + '.a')}</dd></div>)}
         </dl>

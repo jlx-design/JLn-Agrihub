@@ -21,7 +21,7 @@ export default function WeatherCard({ region, className, compact }) {
         <div>
           <div className="flex items-center gap-1.5 text-sm text-cream/80"><MapPin className="h-4 w-4" aria-hidden />{region || 'Greater Accra'}</div>
           <div className="mt-1 flex items-end gap-2">
-            <span className="text-5xl font-extrabold tracking-tight">{Math.round(c.temperature_2m)}°</span>
+            <span className="text-5xl font-bold tracking-tight">{Math.round(c.temperature_2m)}°</span>
             <span className="pb-2 text-sm font-semibold">{t('wx.' + condition(c.weather_code))}</span>
           </div>
         </div>
