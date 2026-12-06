@@ -35,7 +35,7 @@ export function Markdown({ text }) {
       {blocks.map((b, i) => {
         if (b.t === 'img') return (
           <figure key={i} className="my-4 rounded-2xl overflow-hidden border border-line bg-white">
-            <img src={b.src} alt={b.alt} loading="lazy" referrerPolicy="no-referrer" className="w-full max-h-[22rem] object-cover bg-sand" onError={(e) => { e.currentTarget.closest('figure').style.display = 'none'; }} />
+            <img src={b.src} alt={b.alt} loading="lazy" referrerPolicy="no-referrer" decoding="async" className="w-full aspect-[4/3] sm:aspect-[16/10] object-cover bg-sand" onError={(e) => { e.currentTarget.closest('figure').style.display = 'none'; }} />
             {b.cap && <figcaption className="px-3 py-2 text-xs text-muted">{b.cap}</figcaption>}
           </figure>
         );
