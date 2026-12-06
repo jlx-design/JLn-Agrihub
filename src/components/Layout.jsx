@@ -101,7 +101,7 @@ export default function Layout({ children }) {
             <Link to="/" aria-label={BRAND.name} className="shrink-0"><Logo size={34} className="whitespace-nowrap" /></Link>
             <nav className="hidden lg:flex items-center gap-0.5 ml-4 min-w-0" aria-label="Main">
               {publicNav.map((n) => (
-                <Link key={n.to} to={n.to} className={cx('px-3 h-9 items-center rounded-full text-[14px] font-medium whitespace-nowrap transition', n.wide === 'xxl' ? 'hidden 2xl:inline-flex' : n.wide ? 'hidden xl:inline-flex' : 'inline-flex', active(n.to) ? 'bg-leaf-100 text-forest-900 font-semibold' : 'text-muted hover:text-forest-900')}>{n.label}</Link>
+                <Link key={n.to} to={n.to} className={cx('px-3 h-9 items-center rounded-full text-[13px] font-medium whitespace-nowrap transition', n.wide === 'xxl' ? 'hidden 2xl:inline-flex' : n.wide ? 'hidden xl:inline-flex' : 'inline-flex', active(n.to) ? 'bg-leaf-100 text-forest-900 font-semibold' : 'text-muted hover:text-forest-900')}>{n.label}</Link>
               ))}
             </nav>
             <div className="flex-1" />
@@ -126,16 +126,16 @@ export default function Layout({ children }) {
               <LanguagePicker />
               {user ? (
                 <>
-                  {isSeller && <Link to="/farm" className="px-3 h-9 inline-flex items-center rounded-full text-[14px] font-medium whitespace-nowrap hover:bg-sand">{profile?.role === 'supplier' ? t('nav.myBusiness') : t('nav.myFarm')}</Link>}
-                  <Link to="/orders" className="px-3 h-9 inline-flex items-center rounded-full text-[14px] font-medium whitespace-nowrap hover:bg-sand">{t('nav.orders')}</Link>
-                  <Link to="/messages" className="relative px-3 h-9 inline-flex items-center rounded-full text-[14px] font-medium whitespace-nowrap hover:bg-sand">{t('nav.messages')}{counts.messages > 0 && <span className="ml-1.5 rounded-full bg-gold-400 text-[11px] px-1.5">{counts.messages}</span>}</Link>
-                  {isAdmin && <Link to="/admin" className="px-3 h-9 inline-flex items-center rounded-full text-[14px] font-medium whitespace-nowrap hover:bg-sand">{t('nav.admin')}</Link>}
+                  {isSeller && <Link to="/farm" className="px-3 h-9 inline-flex items-center rounded-full text-[13px] font-medium whitespace-nowrap hover:bg-sand">{profile?.role === 'supplier' ? t('nav.myBusiness') : t('nav.myFarm')}</Link>}
+                  <Link to="/orders" className="px-3 h-9 inline-flex items-center rounded-full text-[13px] font-medium whitespace-nowrap hover:bg-sand">{t('nav.orders')}</Link>
+                  <Link to="/messages" className="relative px-3 h-9 inline-flex items-center rounded-full text-[13px] font-medium whitespace-nowrap hover:bg-sand">{t('nav.messages')}{counts.messages > 0 && <span className="ml-1.5 rounded-full bg-gold-400 text-[11px] px-1.5">{counts.messages}</span>}</Link>
+                  {isAdmin && <Link to="/admin" className="px-3 h-9 inline-flex items-center rounded-full text-[13px] font-medium whitespace-nowrap hover:bg-sand">{t('nav.admin')}</Link>}
                   <Link to="/profile" aria-label={t('nav.profile')}><Avatar src={profile?.avatar_url} name={profile?.full_name || user.name} size={36} /></Link>
                 </>
               ) : (
                 <>
-                  <Link to="/signin" className="px-3.5 h-10 inline-flex items-center rounded-xl text-[14px] font-semibold whitespace-nowrap hover:bg-sand">{t('nav.signIn')}</Link>
-                  <Link to="/signup" className="px-4 h-10 inline-flex items-center rounded-xl text-[14px] font-semibold whitespace-nowrap bg-forest-800 text-cream hover:bg-forest-700">{t('nav.join')}</Link>
+                  <Link to="/signin" className="px-3.5 h-10 inline-flex items-center rounded-xl text-[13px] font-semibold whitespace-nowrap hover:bg-sand">{t('nav.signIn')}</Link>
+                  <Link to="/signup" className="px-4 h-10 inline-flex items-center rounded-xl text-[13px] font-semibold whitespace-nowrap bg-forest-800 text-cream hover:bg-forest-700">{t('nav.join')}</Link>
                 </>
               )}
             </div>

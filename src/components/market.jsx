@@ -88,9 +88,9 @@ export function ProductCard({ p }) {
         {p.kind === 'service' && <span className="absolute left-2 top-2 rounded-full bg-gold-400 text-forest-950 text-[11px] font-semibold px-2 py-0.5">{t('product.service')}</span>}
       </div>
       <div className="p-3">
-        <h3 className="text-[14px] sm:text-[15px] font-semibold text-forest-900 leading-snug line-clamp-2 min-h-[2.6em]">{p.name}</h3>
+        <h3 className="text-[13px] sm:text-[14px] font-semibold text-forest-900 leading-snug line-clamp-2 min-h-[2.7em]">{p.name}</h3>
         <div className="mt-1 flex items-baseline gap-1">
-          <span className="text-[15px] font-bold text-forest-800 tabular-nums">{money(p.price)}</span>
+          <span className="text-[14px] font-bold text-forest-800 tabular-nums">{money(p.price)}</span>
           <span className="text-xs text-muted">/ {t('unit.' + p.unit) === 'unit.' + p.unit ? p.unit : t('unit.' + p.unit)}</span>
         </div>
         <div className="mt-1.5 flex items-center gap-1 text-xs text-muted min-w-0">
@@ -116,7 +116,7 @@ export function AddToCart({ p, className, label }) {
   const { add } = useCart();
   return (
     <button onClick={(e) => { e.preventDefault(); e.stopPropagation(); add(p); toast(t('cart.added', { name: p.name })); }}
-      aria-label={t('cart.add')} className={cx('shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-forest-800 text-cream font-semibold hover:bg-forest-700 active:scale-95 transition', label ? 'h-11 px-4 text-[15px] rounded-xl' : 'h-8 w-8', className)}>
+      aria-label={t('cart.add')} className={cx('shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-forest-800 text-cream font-semibold hover:bg-forest-700 active:scale-95 transition', label ? 'h-11 px-4 text-sm rounded-xl' : 'h-8 w-8', className)}>
       <ShoppingCart className={label ? 'h-5 w-5' : 'h-4 w-4'} />{label}
     </button>
   );
