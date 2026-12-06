@@ -39,7 +39,7 @@ function Section({ title, subtitle, link, linkLabel, children, className }) {
 
 export default function Home() {
   const t = useT();
-  const { user, profile, isSeller } = useSession();
+  const { user, profile, isSeller, canLearn } = useSession();
   const cats = useCategories();
   const [products, setProducts] = useState(null);
   const [farmers, setFarmers] = useState(null);
@@ -54,12 +54,12 @@ export default function Home() {
         q(neon.from('products').select(PRODUCT_SELECT).eq('status', 'active').eq('kind', 'product').eq('moderation', 'approved').order('created_at', { ascending: false }).limit(8)),
         q(neon.from('sellers').select(SELLER_SELECT).eq('seller_type', 'farmer').order('rating', { ascending: false }).order('created_at', { ascending: false }).limit(6)),
         q(neon.from('products').select(PRODUCT_SELECT).eq('status', 'active').eq('kind', 'service').eq('moderation', 'approved').order('created_at', { ascending: false }).limit(4)),
-        q(neon.from('articles').select('slug,title,summary,category,read_minutes,cover_url').eq('published', true).order('created_at', { ascending: false }).limit(3)),
+        canLearn ? q(neon.from('articles').select('slug,title,summary,category,read_minutes,cover_url').eq('published', true).order('created_at', { ascending: false }).limit(3)) : Promise.resolve([]),
       ]);
       setProducts(p); setFarmers(f); setServices(s); setArticles(a);
     } catch (e) { setError(e); setProducts([]); setFarmers([]); }
   };
-  useEffect(() => { load(); }, []);
+  useEffect(() => { load(); }, [canLearn]);
 
   const photoCats = cats.filter((c) => c.image_url);
   const otherCats = cats.filter((c) => !c.image_url);

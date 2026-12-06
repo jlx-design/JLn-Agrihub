@@ -81,6 +81,7 @@ export function SessionProvider({ children }) {
       role,
       isAdmin: role === 'admin' && state.profile?.account_status === 'active',
       isSeller: role === 'farmer' || role === 'supplier' || (role === 'admin' && !!state.seller),
+      canLearn: (role === 'farmer' || role === 'admin') && state.profile?.account_status === 'active',
       suspended: state.profile?.account_status === 'suspended',
       refresh, signIn, signUp, signOut,
     };

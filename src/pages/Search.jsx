@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Search as SearchIcon, Store, Users, Wrench, BookOpen, MapPin } from 'lucide-react';
 import { useT } from '../lib/i18n';
+import { useSession } from '../lib/session';
 import { Link, navigate } from '../lib/router';
 import { neon, q } from '../lib/neon';
 import { Avatar, Card, Empty, ErrorBox, Input, Loading, Tabs, Verified } from '../components/ui';
@@ -9,6 +10,7 @@ import { ProductGrid, PRODUCT_SELECT } from '../components/market';
 const clean = (s) => s.replace(/[,()%*]/g, ' ').trim();
 
 export default function SearchPage({ query }) {
+  const { canLearn } = useSession();
   const t = useT();
   const term = query.q || '';
   const [text, setText] = useState(term);
@@ -25,10 +27,10 @@ export default function SearchPage({ query }) {
       q(neon.from('products').select(PRODUCT_SELECT).eq('moderation', 'approved').neq('status', 'paused').eq('kind', 'product').or(`name.ilike.%${s}%,description.ilike.%${s}%,category.ilike.%${s}%`).limit(24)),
       q(neon.from('products').select(PRODUCT_SELECT).eq('moderation', 'approved').neq('status', 'paused').eq('kind', 'service').or(`name.ilike.%${s}%,description.ilike.%${s}%`).limit(12)),
       q(neon.from('sellers').select('id,name,seller_type,region,location_label,photo_url,verification_status').or(`name.ilike.%${s}%,bio.ilike.%${s}%,region.ilike.%${s}%,location_label.ilike.%${s}%`).limit(20)),
-      q(neon.from('articles').select('slug,title,summary,category').eq('published', true).or(`title.ilike.%${s}%,summary.ilike.%${s}%,body.ilike.%${s}%`).limit(10)),
+      canLearn ? q(neon.from('articles').select('slug,title,summary,category').eq('published', true).or(`title.ilike.%${s}%,summary.ilike.%${s}%,body.ilike.%${s}%`).limit(10)) : Promise.resolve([]),
     ]).then(([products, services, sellers, articles]) => setRes({ products, services, farmers: sellers.filter((x) => x.seller_type === 'farmer'), suppliers: sellers.filter((x) => x.seller_type === 'supplier'), articles }))
       .catch((e) => { setError(e); setRes(null); });
-  }, [term]);
+  }, [term, canLearn]);
 
   const ready = res && res !== 'loading';
   const total = ready ? res.products.length + res.services.length + res.farmers.length + res.suppliers.length + res.articles.length : 0;

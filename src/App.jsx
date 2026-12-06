@@ -37,8 +37,8 @@ const ROUTES = [
   ['/seller/:id', SellerPage, 'public'],
   ['/farmers', Farmers, 'public'],
   ['/cart', Cart, 'public'],
-  ['/academy', Academy, 'public'],
-  ['/academy/:slug', Article, 'public'],
+  ['/academy', Academy, 'learn'],
+  ['/academy/:slug', Article, 'learn'],
   ['/insights', Insights, 'public'],
   ['/about', About, 'public'],
   ['/contact', Contact, 'public'],
@@ -87,13 +87,13 @@ function Router() {
     if (s.loading || !hit) return;
     const next = encodeURIComponent(path + (Object.keys(query).length ? '?' + new URLSearchParams(query) : ''));
     if (hit.access === 'guest' && s.user) navigate(s.profile ? (query.next ? decodeURIComponent(query.next) : '/') : '/welcome', { replace: true });
-    else if (['auth', 'user', 'seller', 'admin'].includes(hit.access) && !s.user) navigate('/signin?next=' + next, { replace: true });
+    else if (['auth', 'user', 'seller', 'admin', 'learn'].includes(hit.access) && !s.user) navigate('/signin?next=' + next, { replace: true });
     else if (s.user && !s.profile && hit.access !== 'auth' && hit.access !== 'public') navigate('/welcome?next=' + next, { replace: true });
   }, [s.loading, s.user, s.profile, hit, path, query]);
 
   if (s.loading) return <Loading />;
   if (!hit) return <Empty icon={Compass} title={t('err.notFound')} text={t('err.notFoundText')} action={<LinkButton href="#/">{t('nav.home')}</LinkButton>} />;
-  const needUser = ['auth', 'user', 'seller', 'admin'].includes(hit.access);
+  const needUser = ['auth', 'user', 'seller', 'admin', 'learn'].includes(hit.access);
   if (needUser && !s.user) return <Loading />;
   if (needUser && hit.access !== 'auth' && !s.profile) return <Loading />;
   if (s.suspended && hit.access !== 'public' && hit.access !== 'user') {
@@ -102,6 +102,7 @@ function Router() {
   if (hit.access === 'seller' && !s.isSeller) {
     return <Empty icon={ShieldAlert} title={t('err.sellersOnly')} text={t('err.sellersOnlyText')} action={<LinkButton href="#/profile">{t('profile.becomeSeller')}</LinkButton>} />;
   }
+  if (hit.access === 'learn' && !s.canLearn) return <Empty icon={ShieldAlert} title={t('academy.restricted')} text={t('academy.restrictedText')} action={<LinkButton href="#/">{t('nav.home')}</LinkButton>} />;
   if (hit.access === 'admin' && !s.isAdmin) return <Empty icon={ShieldAlert} title={t('err.forbidden')} text={t('err.forbiddenText')} />;
   const C = hit.C;
   return <div className="fade-up" key={path}><C params={hit.params} query={query} /></div>;

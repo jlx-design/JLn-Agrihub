@@ -68,7 +68,7 @@ export function LanguagePicker({ compact, className }) {
 
 export default function Layout({ children }) {
   const { path } = useRoute();
-  const { user, profile, isAdmin, isSeller, signOut } = useSession();
+  const { user, profile, isAdmin, isSeller, canLearn, signOut } = useSession();
   const { t } = useI18n();
   const counts = useUnread(user);
   const { count: cartCount } = useCart();
@@ -83,7 +83,7 @@ export default function Layout({ children }) {
     { to: '/', label: t('nav.home') },
     { to: '/market', label: t('nav.marketplace') },
     { to: '/farmers', label: t('nav.farmers') },
-    { to: '/academy', label: t('nav.academy') },
+    ...(canLearn ? [{ to: '/academy', label: t('nav.academy') }] : []),
     { to: '/insights', label: t('nav.weather'), wide: true },
     { to: '/about', label: t('nav.about'), wide: 'xxl' },
     { to: '/contact', label: t('nav.contact'), wide: 'xxl' },
@@ -218,6 +218,7 @@ export default function Layout({ children }) {
 
 function Footer({ install }) {
   const { t } = useI18n();
+  const { canLearn } = useSession();
   return (
     <footer className="bg-forest-950 text-cream/85 mt-10">
       <div className="max-w-6xl mx-auto px-4 py-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -233,7 +234,7 @@ function Footer({ install }) {
             <li><Link to="/market" className="hover:text-gold-400">{t('nav.marketplace')}</Link></li>
             <li><Link to="/market?type=service" className="hover:text-gold-400">{t('footer.services')}</Link></li>
             <li><Link to="/farmers" className="hover:text-gold-400">{t('nav.farmers')}</Link></li>
-            <li><Link to="/academy" className="hover:text-gold-400">{t('nav.academy')}</Link></li>
+            {canLearn && <li><Link to="/academy" className="hover:text-gold-400">{t('nav.academy')}</Link></li>}
             <li><Link to="/insights" className="hover:text-gold-400">{t('nav.insights')}</Link></li>
           </ul>
         </div>

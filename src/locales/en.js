@@ -191,6 +191,7 @@ export default {
   'prefs.title': 'Notification settings', 'prefs.hint': 'Choose which in-app notifications you receive.', 'prefs.notify_enquiries': 'Order requests and updates',
   'prefs.notify_messages': 'New messages', 'prefs.notify_listings': 'Listing updates', 'prefs.notify_account': 'Account and verification',
   'admin.tab.analytics': 'Analytics', 'admin.tab.reviews': 'Reviews', 'admin.tab.settings': 'Settings',
+  'academy.restricted': 'Agri Academy is for farmers', 'academy.restrictedText': 'The Academy is available to farmer accounts and administrators. Sign in with a farmer account to read the lessons.',
   'theme.title': 'Appearance', 'theme.text': 'Pick a colour theme. It is saved on this device.',
   'an.note': 'Counts are anonymous. No IP addresses or personal details are collected.', 'an.lastDays': 'Last {n} days',
   'an.visitors': 'Visitors', 'an.today': 'Visitors today', 'an.views': 'Page views', 'an.signedIn': 'Signed-in visitors', 'an.accounts': 'Total accounts', 'an.newUsers': 'New users',
