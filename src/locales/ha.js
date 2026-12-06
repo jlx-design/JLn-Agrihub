@@ -1,1 +1,162 @@
-export default {};
+// Hausa. Missing strings fall back to English. Please have a native speaker review.
+export default {
+  'brand.tagline': 'Bunkasa Noma. Haɗa Kasuwanni. Ƙarfafa Al’umma.',
+
+  'nav.home': 'Gida', 'nav.marketplace': 'Kasuwa', 'nav.market': 'Kasuwa', 'nav.academy': 'Makarantar Noma', 'nav.insights': 'Yanayi da Bayanai',
+  'nav.weather': 'Yanayi', 'nav.about': 'Game da mu', 'nav.contact': 'Tuntuɓe mu', 'nav.signIn': 'Shiga', 'nav.join': 'Yi rajista kyauta', 'nav.signOut': 'Fita',
+  'nav.myFarm': 'Gonata', 'nav.myBusiness': 'Kasuwancina', 'nav.orders': 'Oda', 'nav.messages': 'Saƙonni', 'nav.profile': 'Bayanaina',
+  'nav.saved': 'Waɗanda na ajiye', 'nav.admin': 'Gudanarwa', 'nav.search': 'Nema', 'nav.notifications': 'Sanarwa', 'nav.menu': 'Menu', 'nav.language': 'Harshe',
+
+  'common.loading': 'Ana lodawa…', 'common.retry': 'Sake gwadawa', 'common.all': 'Duka', 'common.seeAll': 'Duba duka', 'common.search': 'Nema',
+  'common.cancel': 'Soke', 'common.save': 'Ajiye', 'common.saveChanges': 'Ajiye canje-canje', 'common.saved': 'An ajiye', 'common.edit': 'Gyara',
+  'common.delete': 'Goge', 'common.remove': 'Cire', 'common.add': 'Ƙara', 'common.close': 'Rufe', 'common.back': 'Koma', 'common.continue': 'Ci gaba',
+  'common.confirm': 'Tabbatar', 'common.confirmDelete': 'A goge wannan? Ba za a iya dawo da shi ba.', 'common.loadMore': 'Ƙara wasu',
+
+  'err.generic': 'Wani abu ya faru. Da fatan a sake gwadawa.', 'err.network': 'Babu intanet. Duba haɗinka ka sake gwadawa.',
+  'err.notFound': 'Ba a sami shafin ba', 'err.notFoundText': 'Shafin da kake nema babu shi.',
+  'err.forbidden': 'Ba a yarda ba', 'err.forbiddenText': 'Ba ka da izinin duba wannan shafi.',
+  'err.sellersOnly': 'Don manoma da masu sayarwa', 'err.sellersOnlyText': 'Saita bayanan gonarka ko kasuwancinka don amfani da wannan sashe.',
+  'account.suspended': 'An dakatar da asusunka', 'account.suspendedText': 'An dakatar da asusunka. Da fatan ka tuntuɓi JLn AgriHub.',
+
+  'home.welcomeBack': 'Barka da dawowa', 'home.hello': 'Sannu, {name}', 'home.badge': 'An yi shi don manoma da masu saye na Ghana',
+  'home.heroTitle': 'Sabo daga gona. Kai tsaye zuwa kasuwarka.',
+  'home.heroText': 'JLn AgriHub yana haɗa manoma, masu saye, masu sayar da kayan noma da masu ba da sabis a wuri ɗaya. Sanya amfanin gonarka, nemo abin da kake buƙata, kuma ku yarda kan oda kai tsaye.',
+  'home.searchPlaceholder': 'Nemo masara, tumatir, taki, hayar tarakta…', 'home.explore': 'Shiga Kasuwa', 'home.joinFarmer': 'Shiga a matsayin Manomi',
+  'home.joinBuyer': 'Shiga a matsayin Mai saye', 'home.joinSupplier': 'Shiga a matsayin Mai sayarwa', 'home.categories': 'Saya ta rukuni', 'home.fresh': 'Sababbin kayayyaki',
+  'home.services': 'Sabis na gona', 'home.noProducts': 'Babu kaya tukuna', 'home.noProductsText': 'Manoma suna farawa. Dawo nan ba da jimawa ba, ko ka sanya naka.',
+  'home.beFirst': 'Sanya amfanin gonarka', 'home.how': 'Yadda JLn AgriHub ke aiki', 'home.benefits': 'An gina shi don kowa a harkar noma', 'home.platform': 'A dandalin yau',
+  'home.learn': 'Koyo da Makarantar Noma', 'home.trust': 'Amana da tsaro', 'home.ctaTitle': 'Shirye ka girma tare da JLn AgriHub?',
+  'home.ctaText': 'Buɗe asusu kyauta cikin mintuna. Zaɓi manomi, mai saye ko mai sayarwa.',
+
+  'quick.addListing': 'Sanya kaya', 'quick.requests': 'Buƙatu', 'quick.myCrops': 'Amfanin gonata', 'quick.weather': 'Yanayi',
+  'quick.shop': 'Saya', 'quick.myOrders': 'Odata', 'quick.saved': 'Na ajiye', 'quick.messages': 'Saƙonni',
+
+  'how.1.title': 'Buɗe asusunka', 'how.1.text': 'Yi rajista kyauta a matsayin manomi, mai saye ko mai sayarwa.',
+  'how.2.title': 'Sanya ko nema', 'how.2.text': 'Manoma suna sanya amfanin gona. Masu saye suna nema ta rukuni, farashi da yanki.',
+  'how.3.title': 'Aika buƙatar oda', 'how.3.text': 'Zaɓi yawa da bayanan isarwa. Mai sayarwa ya amince, ya ƙi ko ya ba da shawarar ciniki.',
+  'how.4.title': 'Ku yarda ku kammala', 'how.4.text': 'Ku yi hira, ku bi matsayin oda, sannan ku miƙa kaya. Ku da kanku kuke shirya biyan kuɗi.',
+
+  'benefit.farmers': 'Ga manoma', 'benefit.f1': 'Sami masu saye fiye da kasuwar gida', 'benefit.f2': 'Sarrafa kaya, yawa da buƙatun oda',
+  'benefit.f3': 'Ajiye bayanan amfanin gona, girbi da ayyuka', 'benefit.f4': 'Jagorori na noma da yanayi kyauta',
+  'benefit.buyers': 'Ga masu saye', 'benefit.b1': 'Saya kai tsaye daga manoma', 'benefit.b2': 'Tace ta rukuni, farashi, yanki da samuwa',
+  'benefit.b3': 'Bi kowace buƙata daga farko har ƙarshe', 'benefit.b4': 'Ajiye abubuwan da kake so kuma aika saƙo ga masu sayarwa',
+  'benefit.suppliers': 'Ga masu sayarwa da masu ba da sabis', 'benefit.s1': 'Nuna iri, taki, kayan aiki da injina',
+  'benefit.s2': 'Ba da sabis kamar huda, feshi da sufuri', 'benefit.s3': 'A tabbatar da kai don samun amana',
+
+  'stats.listings': 'Kayayyaki masu aiki', 'stats.sellers': 'Manoma da masu sayarwa', 'stats.verified': 'Masu sayarwa da aka tabbatar', 'stats.regions': 'Yankuna',
+  'stats.note': 'Ƙididdiga kai tsaye daga ma’ajiyar bayanan JLn AgriHub.',
+  'trust.1.title': 'Tabbatar da masu sayarwa', 'trust.1.text': 'Ƙungiyarmu tana duba manoma da masu sayarwa. Waɗanda aka tabbatar suna da alamar kore.',
+  'trust.2.title': 'Bayananka sirri ne', 'trust.2.text': 'Lambar wayarka da adireshinka ana nuna su ga mai sayarwa na odar da ka aika kaɗai.',
+  'trust.3.title': 'Bin oda a fili', 'trust.3.text': 'Ana rubuta kowane canjin matsayi don ɓangarorin biyu su san inda oda take.',
+
+  'footer.about': 'JLn AgriHub dandali ne na noma na zamani da ke haɗa manoma, masu saye, masu sayarwa da masu ba da sabis a faɗin Ghana.',
+  'footer.explore': 'Bincika', 'footer.services': 'Sabis na gona', 'footer.rights': 'Duk haƙƙoƙi an kiyaye su.',
+  'footer.noPayments': 'JLn AgriHub baya karɓar kuɗi. Mai saye da mai sayarwa suna yarda kan biyan kuɗi kai tsaye.', 'pwa.install': 'Sanya manhajar',
+
+  'cat.grains': 'Hatsi', 'cat.vegetables': 'Kayan lambu', 'cat.fruits': 'Ƴaƴan itatuwa', 'cat.tubers': 'Doya, rogo da makamantansu', 'cat.livestock': 'Dabbobi',
+  'cat.poultry': 'Kaji da ƙwai', 'cat.fish': 'Kifi', 'cat.processed': 'Abincin da aka sarrafa', 'cat.seeds': 'Iri da ƴaƴan shuka', 'cat.fertilizers': 'Taki da magungunan noma',
+  'cat.tools': 'Kayan aiki da injina', 'cat.farm_services': 'Sabis na gona', 'cat.transport': 'Sufuri',
+
+  'market.title': 'Kasuwa', 'market.subtitle': 'Amfanin gona, kayan noma da sabis daga manoma da masu sayarwa', 'market.search': 'Nema a kasuwa',
+  'market.empty': 'Ba a sami komai ba', 'market.emptyFiltered': 'Gwada cire wasu matattara ko nemi wani abu.', 'market.emptyAll': 'Babu kaya tukuna. Dawo nan ba da jimawa ba.',
+  'market.showing': 'Ana nuna kayayyaki {n}',
+  'filter.title': 'Matattara', 'filter.type': 'Nau’i', 'filter.allTypes': 'Kaya da sabis', 'filter.products': 'Kaya', 'filter.services': 'Sabis',
+  'filter.category': 'Rukuni', 'filter.region': 'Yanki', 'filter.allRegions': 'Duk yankuna', 'filter.minPrice': 'Mafi ƙarancin farashi (GH₵)', 'filter.maxPrice': 'Mafi girman farashi (GH₵)',
+  'filter.inStock': 'Waɗanda ake da su yanzu kaɗai', 'filter.sort': 'Jera ta', 'filter.clear': 'Share matattara', 'filter.show': 'Nuna sakamako',
+  'sort.new': 'Sababbi da farko', 'sort.priceAsc': 'Farashi: ƙasa zuwa sama', 'sort.priceDesc': 'Farashi: sama zuwa ƙasa',
+
+  'product.soldOut': 'An sayar da duka', 'product.service': 'Sabis', 'product.available': 'Akwai {n} {unit}', 'product.notFound': 'Ba a sami kayan ba',
+  'product.notFoundText': 'Wataƙila an cire wannan kayan.', 'product.hidden': 'An ɓoye', 'product.photo': 'Hoto {n}', 'product.quantity': 'Akwai',
+  'product.minOrder': 'Mafi ƙarancin oda', 'product.location': 'Wuri', 'product.listed': 'An sanya', 'product.description': 'Bayani',
+  'product.request': 'Aika buƙatar oda', 'product.contact': 'Aika saƙo ga mai sayarwa', 'product.related': 'Kayayyaki masu kama',
+  'product.noPaymentNote': 'Ba a karɓar kuɗi a JLn AgriHub. Kai da mai sayarwa ne za ku yarda kan farashi, biyan kuɗi da miƙa kaya.',
+  'fav.add': 'Ajiye', 'fav.remove': 'Cire daga ajiya', 'fav.added': 'An ajiye a jerinka', 'fav.removed': 'An cire daga ajiya',
+
+  'seller.verified': 'An tabbatar', 'seller.notVerifiedYet': 'JLn AgriHub bai tabbatar da shi ba tukuna.', 'seller.notFound': 'Ba a sami mai sayarwa ba',
+  'seller.since': 'Memba tun {date}', 'seller.message': 'Aika saƙo', 'seller.listings': 'Kayayyaki ({n})', 'seller.noListings': 'Babu kaya a yanzu.',
+  'seller.farmName': 'Sunan gona', 'seller.businessName': 'Sunan kasuwanci', 'seller.district': 'Gunduma / gari', 'seller.locationLabel': 'Wurin da masu saye za su gani',
+  'seller.locationHint': 'Misali gari ko kasuwa. Kar ka rubuta adireshin gidanka.', 'seller.farmTypes': 'Me kake nomawa?', 'seller.farmSize': 'Girman gona',
+  'seller.aboutFarm': 'Game da gonarka', 'seller.aboutBusiness': 'Game da kasuwancinka', 'seller.publicPhone': 'Lambar waya ta jama’a (zaɓi)',
+
+  'farmType.crops': 'Amfanin gona', 'farmType.vegetables': 'Kayan lambu', 'farmType.fruits': 'Ƴaƴan itatuwa', 'farmType.livestock': 'Dabbobi', 'farmType.poultry': 'Kaji',
+  'farmType.fish': 'Kiwon kifi', 'farmType.mixed': 'Gauraye',
+
+  'enquiry.title': 'Aika buƙatar oda', 'enquiry.quantity': 'Yawa ({unit})', 'enquiry.estimate': 'Ƙimar kusan', 'enquiry.estimateNote': 'farashin ƙarshe sai an yarda da mai sayarwa',
+  'enquiry.method': 'Ɗauka ko isarwa', 'enquiry.date': 'Ranar da kake so (zaɓi)', 'enquiry.note': 'Saƙo ga mai sayarwa (zaɓi)',
+  'enquiry.send': 'Aika buƙata', 'enquiry.sent': 'An aika buƙata ga mai sayarwa', 'delivery.pickup': 'Zan zo in ɗauka', 'delivery.delivery': 'A kawo mini',
+
+  'form.yourName': 'Sunanka', 'form.fullName': 'Cikakken suna', 'form.phone': 'Lambar waya', 'form.email': 'Imel', 'form.password': 'Kalmar sirri',
+  'form.address': 'Adireshin isarwa', 'form.region': 'Yanki', 'form.chooseRegion': 'Zaɓi yanki', 'form.choose': 'Zaɓi…', 'form.changePhoto': 'Canza hoto', 'form.addPhoto': 'Ƙara hoto',
+
+  'val.quantity': 'Shigar da yawa mai inganci', 'val.minOrder': 'Mafi ƙarancin oda shine {n} {unit}', 'val.maxQty': '{n} {unit} kaɗai ake da su',
+  'val.name': 'Shigar da suna (aƙalla haruffa 2)', 'val.phone': 'Shigar da lambar waya mai inganci', 'val.address': 'Shigar da adireshin isarwa',
+  'val.email': 'Shigar da imel mai inganci', 'val.password': 'Shigar da kalmar sirrinka', 'val.region': 'Zaɓi yanki', 'val.required': 'Da fatan a cike filayen da ake buƙata',
+  'val.listingName': 'Ba kayan suna', 'val.category': 'Zaɓi rukuni', 'val.price': 'Shigar da farashi mai inganci',
+
+  'auth.welcome': 'Barka da dawowa', 'auth.signInSub': 'Shiga asusunka na JLn AgriHub', 'auth.noAccount': 'Sabo ne kai?', 'auth.haveAccount': 'Kana da asusu?',
+  'auth.forgot': 'Ka manta kalmar sirri?', 'auth.create': 'Buɗe asusunka', 'auth.createSub': 'Kyauta ne. Za ka zaɓi manomi, mai saye ko mai sayarwa a gaba.',
+  'auth.createBtn': 'Buɗe asusu', 'auth.pwHint': 'Aƙalla haruffa 8', 'auth.terms': 'Ta shiga, ka yarda za ka yi amfani da JLn AgriHub da gaskiya da mutuntawa.',
+  'auth.show': 'Nuna kalmar sirri', 'auth.hide': 'Ɓoye kalmar sirri', 'auth.resetTitle': 'Sake saita kalmar sirri', 'auth.resetSub': 'Za mu aiko maka da hanyar haɗi ta imel.',
+  'auth.sendLink': 'Aika hanyar haɗi', 'auth.resetSent': 'Idan akwai asusu da wannan imel, hanyar haɗi tana zuwa.', 'auth.backToSignIn': 'Koma zuwa shiga',
+  'auth.newPassword': 'Zaɓi sabuwar kalmar sirri', 'auth.savePassword': 'Ajiye kalmar sirri',
+  'auth.err.invalid': 'Imel ko kalmar sirri ba daidai ba.', 'auth.err.exists': 'Akwai asusu da wannan imel. Da fatan ka shiga.', 'auth.err.short': 'Kalmar sirri ta zama aƙalla haruffa 8.',
+
+  'welcome.title': 'Ta yaya za ka yi amfani da JLn AgriHub?', 'welcome.subtitle': 'Za ka iya canza wannan daga baya.',
+  'welcome.farmer': 'Ni Manomi ne', 'welcome.farmerText': 'Sayar da amfanin gona, sarrafa oda da ajiye bayanan gona.',
+  'welcome.buyer': 'Ni Mai saye ne', 'welcome.buyerText': 'Saya amfanin gona kai tsaye daga manoma don gida ko kasuwanci.',
+  'welcome.supplier': 'Ni Mai sayarwa ne', 'welcome.supplierText': 'Ba da iri, kayan noma, kayan aiki, injina ko sabis na gona.',
+  'welcome.changeRole': 'Canza matsayi', 'welcome.details': 'Faɗa mana game da kai', 'welcome.phoneHint': 'Sirri ne. Don odarka kaɗai.',
+  'welcome.farmDetails': 'Gonarka', 'welcome.businessDetails': 'Kasuwancinka', 'welcome.finish': 'Kammala',
+  'buyer.type': 'Nau’in mai saye', 'buyer.business': 'Sunan kasuwanci (zaɓi)',
+  'role.buyer': 'Mai saye', 'role.farmer': 'Manomi', 'role.supplier': 'Mai sayarwa', 'role.admin': 'Mai gudanarwa',
+
+  'farm.tab.overview': 'Taƙaitawa', 'farm.tab.listings': 'Kayayyaki', 'farm.tab.orders': 'Buƙatu', 'farm.tab.records': 'Bayanan gona', 'farm.tab.sales': 'Tallace-tallace',
+  'farm.activeListings': 'Kayayyaki masu aiki', 'farm.newRequests': 'Sababbin buƙatu', 'farm.openOrders': 'Ododi a buɗe', 'farm.latestRequests': 'Sababbin buƙatu',
+  'farm.noRequests': 'Babu buƙatu a yanzu.', 'farm.lowStock': 'Yana ƙarewa', 'farm.todayTasks': 'Ayyuka masu zuwa',
+
+  'listing.add': 'Sanya kaya', 'listing.edit': 'Gyara kaya', 'listing.kind.product': 'Kaya', 'listing.kind.service': 'Sabis', 'listing.photos': 'Hotuna',
+  'listing.name': 'Sunan kaya', 'listing.price': 'Farashi (GH₵)', 'listing.unit': 'Kowane', 'listing.qty': 'Yawan da ake da shi', 'listing.publish': 'Wallafa',
+  'listing.published': 'An wallafa', 'listing.updated': 'An sabunta', 'listing.pause': 'Dakatar', 'listing.resume': 'Ci gaba', 'listing.paused': 'An dakatar',
+  'listing.status.active': 'Yana aiki', 'listing.status.paused': 'An dakatar', 'listing.status.sold_out': 'An sayar da duka',
+
+  'orders.title': 'Odata', 'orders.subtitle': 'Buƙatun da ka aika ga masu sayarwa', 'orders.new': 'Sababbi', 'orders.inProgress': 'Ana ci gaba', 'orders.closed': 'An rufe',
+  'orders.none': 'Babu oda a nan', 'order.title': 'Oda #{ref}', 'order.from': 'Daga {name}', 'order.quantity': 'Yawa', 'order.listedPrice': 'Farashin da aka sanya',
+  'order.agreedPrice': 'Farashin da aka yarda', 'order.estTotal': 'Jimillar kusan',
+  'order.notPaid': 'Wannan buƙatar oda ce, ba biyan kuɗi ba. Mai saye da mai sayarwa ne ke shirya biyan kuɗi.',
+  'order.delivery': 'Bayanan isarwa', 'order.actions': 'Me kake so ka yi?', 'order.messageBuyer': 'Aika saƙo ga mai saye', 'order.messageSeller': 'Aika saƙo ga mai sayarwa',
+  'order.history': 'Tarihin matsayi', 'order.updated': 'An sabunta oda', 'order.waitingSeller': 'Ana jiran amsar mai sayarwa.',
+
+  'status.pending': 'Ana jira', 'status.accepted': 'An amince', 'status.rejected': 'An ƙi', 'status.negotiating': 'Ana ciniki', 'status.confirmed': 'An tabbatar',
+  'status.processing': 'Ana shiryawa', 'status.ready_for_collection': 'A shirye don ɗauka', 'status.dispatched': 'An tura', 'status.completed': 'An kammala', 'status.cancelled': 'An soke',
+  'action.accepted': 'Amince', 'action.rejected': 'Ƙi', 'action.negotiating': 'Ba da shawarar ciniki', 'action.confirmed': 'Tabbatar da oda', 'action.processing': 'Fara shiryawa',
+  'action.ready_for_collection': 'A shirye don ɗauka', 'action.dispatched': 'An tura', 'action.completed': 'An kammala', 'action.cancelled': 'Soke oda',
+
+  'crop.growing': 'Yana girma', 'crop.harvested': 'An girbe', 'crop.planned': 'An tsara', 'crop.failed': 'Bai yi nasara ba',
+  'messages.title': 'Saƙonni', 'messages.none': 'Babu hira tukuna', 'messages.placeholder': 'Rubuta saƙo…', 'messages.send': 'Aika', 'messages.you': 'Kai', 'messages.seen': 'An gani',
+  'saved.title': 'Waɗanda na ajiye', 'saved.none': 'Ba a ajiye komai ba tukuna',
+  'notes.title': 'Sanarwa', 'notes.readAll': 'Alama duka an karanta', 'notes.none': 'Babu sabon abu',
+  'note.enquiryNew': 'Sabuwar buƙata: {qty} {unit} na {product}', 'note.enquiryStatus': 'Oda #{ref} ({product}) yanzu: {status}', 'note.message': 'Sabon saƙo daga {name}',
+
+  'profile.title': 'Bayanaina', 'profile.account': 'Asusu', 'profile.becomeSeller': 'Sayar a JLn AgriHub', 'profile.changePassword': 'Canza kalmar sirri',
+  'prefs.title': 'Saitunan sanarwa', 'verify.title': 'Tabbatarwa', 'verify.unverified': 'Ba a tabbatar ba', 'verify.pending': 'Ana dubawa', 'verify.verified': 'An tabbatar',
+  'verify.rejected': 'Ba a amince ba', 'verify.request': 'Nemi tabbatarwa',
+
+  'academy.title': 'Makarantar Noma', 'academy.subtitle': 'Jagorori na noma, shawarwarin kasuwanci da koyarwa.', 'academy.search': 'Nemo jagorori',
+  'academy.minutes': 'Karatun minti {n}',
+  'academy.disclaimer': 'Wannan don ilimi ne kaɗai, ba shawarar ƙwararru ta noma ko likitan dabbobi ba. Don yanke shawara game da gonarka, tuntuɓi jami’in faɗakarwa na yankinka ko likitan dabbobi.',
+  'acat.farming_guides': 'Jagororin noma', 'acat.crop_production': 'Noman amfanin gona', 'acat.soil': 'Kula da ƙasa', 'acat.pests': 'Ƙwari da cututtuka',
+  'acat.livestock': 'Kiwon dabbobi', 'acat.post_harvest': 'Bayan girbi', 'acat.agribusiness': 'Kasuwancin noma', 'acat.tutorials': 'Koyarwa', 'acat.news': 'Labarai',
+
+  'insights.title': 'Yanayi da bayanai', 'insights.calendar': 'Kalandar noma', 'insights.now': 'Wannan wata', 'insights.crops': 'Amfanin gona da aka saba nomawa a nan',
+  'season.dry': 'Rani', 'season.prep': 'Shirya ƙasa', 'season.major': 'Babban damina', 'season.minor': 'Ƙaramar damina', 'season.break': 'Ɗan rani',
+  'season.rain': 'Damina', 'season.harvest': 'Girbi',
+  'crop.name.maize': 'Masara', 'crop.name.cassava': 'Rogo', 'crop.name.plantain': 'Ayaba (agada)', 'crop.name.cocoyam': 'Gwaza', 'crop.name.tomato': 'Tumatir',
+  'crop.name.pepper': 'Barkono', 'crop.name.garden_egg': 'Gauta', 'crop.name.okra': 'Kubewa', 'crop.name.sorghum': 'Dawa', 'crop.name.millet': 'Gero',
+  'crop.name.groundnut': 'Gyaɗa', 'crop.name.soybean': 'Waken suya', 'crop.name.cowpea': 'Wake', 'crop.name.yam': 'Doya', 'crop.name.rice': 'Shinkafa',
+  'weather.humidity': 'Danshi', 'weather.rain': 'Ruwan sama yanzu', 'weather.wind': 'Iska', 'weather.unavailable': 'Babu bayanan yanayi a yanzu.',
+  'wx.clear': 'Sararin sama', 'wx.partly': 'Ɗan gajimare', 'wx.cloudy': 'Gajimare', 'wx.fog': 'Hazo', 'wx.drizzle': 'Yayyafi', 'wx.rain': 'Ruwan sama', 'wx.storm': 'Hadari',
+
+  'search.prompt': 'Me kake nema?', 'search.none': 'Babu sakamako na “{q}”', 'search.products': 'Kaya', 'search.services': 'Sabis', 'search.farmers': 'Manoma',
+  'search.suppliers': 'Masu sayarwa', 'search.learning': 'Koyo',
+  'about.title': 'Game da JLn AgriHub', 'contact.title': 'Tuntuɓe mu', 'contact.email': 'Imel',
+};
