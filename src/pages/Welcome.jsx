@@ -25,8 +25,16 @@ export default function Welcome({ query }) {
   const next = query.next ? decodeURIComponent(query.next) : null;
   const [admin, setAdmin] = useState(false);
   useEffect(() => {
-    neon.rpc('is_bootstrap_admin').then(({ data }) => { if (data === true) { setAdmin(true); setRole('buyer'); setStep(2); } }).catch(() => {});
-  }, []);
+    if (!user) return undefined;
+    let live = true;
+    const check = (left) => neon.rpc('is_bootstrap_admin').then(({ data, error }) => {
+      if (!live) return;
+      if (data === true) { setAdmin(true); setRole('buyer'); setStep(2); }
+      else if ((error || data == null) && left > 0) setTimeout(() => check(left - 1), 800);
+    }).catch(() => { if (live && left > 0) setTimeout(() => check(left - 1), 800); });
+    check(3);
+    return () => { live = false; };
+  }, [user?.id]);
 
   const roles = [
     { id: 'farmer', icon: Sprout, title: t('welcome.farmer'), text: t('welcome.farmerText') },
