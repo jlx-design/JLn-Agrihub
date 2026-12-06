@@ -69,9 +69,12 @@ export default function Home() {
     <div>
       {user && profile && (
         <section className="max-w-6xl mx-auto px-4 pt-4">
-          <div className="flex items-center justify-between gap-3">
-            <div className="min-w-0"><p className="t-caption text-muted">{t('home.welcomeBack')}</p><p className="t-h3 text-forest-900 truncate">{t('home.hello', { name: firstName })}</p></div>
-            <div className="flex gap-2 overflow-x-auto no-scrollbar">
+          <div className="flex items-center justify-between gap-3 rounded-2xl bg-white border border-line px-4 py-3">
+            <div className="min-w-0 flex-1">
+              <p className="t-caption text-muted leading-tight">{t('home.welcomeBack')}</p>
+              <p className="t-h3 text-forest-900 truncate leading-snug">{t('home.hello', { name: firstName })}</p>
+            </div>
+            <div className="flex shrink-0 gap-2">
               {(isSeller ? [
                 { to: '/farm/listings/new', icon: Plus, label: t('quick.addListing') },
                 { to: '/farm/orders', icon: ClipboardList, label: t('quick.requests') },
@@ -81,7 +84,7 @@ export default function Home() {
                 { to: '/saved', icon: Heart, label: t('quick.saved') },
                 { to: '/messages', icon: MessageCircle, label: t('quick.messages') },
               ]).map((a) => (
-                <Link key={a.to} to={a.to} className="shrink-0 inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-white border border-line text-xs font-medium whitespace-nowrap text-forest-900"><a.icon className="h-4 w-4 text-leaf-600" />{a.label}</Link>
+                <Link key={a.to} to={a.to} aria-label={a.label} title={a.label} className="h-10 w-10 inline-flex items-center justify-center rounded-full bg-leaf-50 border border-leaf-200 text-leaf-600 hover:bg-leaf-100"><a.icon className="h-[18px] w-[18px]" /></Link>
               ))}
             </div>
           </div>

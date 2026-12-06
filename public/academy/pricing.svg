@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="How to price your produce">
+<rect width="1200" height="675" fill="#fbf8f1"/>
+<rect x="0" y="0" width="1200" height="96" fill="#123d24"/>
+<text x="40" y="46" font-family="Inter,Arial,sans-serif" font-size="34" font-weight="700" fill="#fbf8f1">How to price your produce</text>
+<text x="40" y="78" font-family="Inter,Arial,sans-serif" font-size="20" fill="#cfeab6">Cost per unit first, then add your profit</text>
+<text x="1160" y="62" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" fill="#efbb47">JLn AgriHub · Agri Academy</text>
+<rect x="50" y="150" width="250" height="210" rx="18" fill="#fbefcf" stroke="#dc9f27" stroke-width="3"/>
+<text x="175.0" y="194" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="700" fill="#17251c">Total costs</text>
+<text x="175.0" y="228" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="500" fill="#17251c">Seed, fertilizer,</text>
+<text x="175.0" y="262" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="500" fill="#17251c">labour, transport,</text>
+<text x="175.0" y="296" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="500" fill="#17251c">bags, storage</text>
+<text x="330" y="268" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="54" font-weight="700" fill="#123d24">÷</text>
+<rect x="360" y="150" width="230" height="210" rx="18" fill="#e9f5dd" stroke="#6cb33a" stroke-width="3"/>
+<text x="475.0" y="194" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="700" fill="#17251c">Amount</text>
+<text x="475.0" y="228" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="700" fill="#17251c">harvested</text>
+<text x="475.0" y="262" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="500" fill="#17251c">e.g. 1,000 kg</text>
+<text x="620" y="268" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="54" font-weight="700" fill="#123d24">=</text>
+<rect x="650" y="150" width="230" height="210" rx="18" fill="#fff" stroke="#123d24" stroke-width="3"/>
+<text x="765.0" y="194" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="700" fill="#17251c">Cost per</text>
+<text x="765.0" y="228" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="700" fill="#17251c">unit</text>
+<text x="765.0" y="262" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="500" fill="#17251c">e.g. GH₵ 2 / kg</text>
+<text x="910" y="268" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="54" font-weight="700" fill="#123d24">+</text>
+<rect x="940" y="150" width="210" height="210" rx="18" fill="#e9f5dd" stroke="#6cb33a" stroke-width="3"/>
+<text x="1045.0" y="194" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="700" fill="#17251c">Your profit</text>
+<text x="1045.0" y="228" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#17251c">e.g. 30%</text>
+<text x="1045.0" y="262" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="500" fill="#17251c">of the cost</text>
+<path d="M1045 372 v32 M1045 404 l-12 -14 M1045 404 l12 -14" stroke="#123d24" stroke-width="5" fill="none" stroke-linecap="round"/>
+<rect x="620" y="420" width="530" height="90" rx="18" fill="#123d24"/><text x="885" y="458" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="500" fill="#cfeab6">Selling price</text>
+<text x="885" y="494" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="700" fill="#efbb47">GH₵ 2.60 per kg</text>
+<text x="50" y="452" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#17251c">Check nearby market prices</text>
+<text x="50" y="482" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="500" fill="#5d6b61">on JLn AgriHub before you decide.</text>
+<rect x="30" y="540" width="1140" height="105" rx="20" fill="#fff" stroke="#e4ded0"/>
+<circle cx="72" cy="582" r="20" fill="#6cb33a"/><text x="72" y="590" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#0b2716">1</text>
+<text x="102" y="570" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#17251c">Add up</text>
+<text x="102" y="592" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="500" fill="#5d6b61">All the season’s costs</text>
+<circle cx="352" cy="582" r="20" fill="#6cb33a"/><text x="352" y="590" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#0b2716">2</text>
+<text x="382" y="570" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#17251c">Divide</text>
+<text x="382" y="592" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="500" fill="#5d6b61">By how much you harvested</text>
+<circle cx="632" cy="582" r="20" fill="#6cb33a"/><text x="632" y="590" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#0b2716">3</text>
+<text x="662" y="570" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#17251c">Add profit</text>
+<text x="662" y="592" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="500" fill="#5d6b61">A fair margin for your work</text>
+<circle cx="912" cy="582" r="20" fill="#6cb33a"/><text x="912" y="590" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#0b2716">4</text>
+<text x="942" y="570" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#17251c">Compare</text>
+<text x="942" y="592" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="500" fill="#5d6b61">Look at the market price</text>
+</svg>

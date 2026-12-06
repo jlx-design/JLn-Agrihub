@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Scout maize for fall armyworm">
+<rect width="1200" height="675" fill="#fbf8f1"/>
+<rect x="0" y="0" width="1200" height="96" fill="#123d24"/>
+<text x="40" y="46" font-family="Inter,Arial,sans-serif" font-size="34" font-weight="700" fill="#fbf8f1">Scout maize for fall armyworm</text>
+<text x="40" y="78" font-family="Inter,Arial,sans-serif" font-size="20" fill="#cfeab6">Walk a W-pattern and check 10 plants at each of 5 stops</text>
+<text x="1160" y="62" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" fill="#efbb47">JLn AgriHub · Agri Academy</text>
+<rect x="50" y="130" width="400" height="380" rx="18" fill="#e9f5dd" stroke="#6cb33a" stroke-width="3"/>
+<polyline points="90,170 160,470 250,300 340,470 410,170" fill="none" stroke="#b7811a" stroke-width="5" stroke-dasharray="10 8"/>
+<circle cx="90" cy="170" r="16" fill="#123d24"/><text x="90" y="177" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700" fill="#fbf8f1">1</text>
+<circle cx="160" cy="470" r="16" fill="#123d24"/><text x="160" y="477" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700" fill="#fbf8f1">2</text>
+<circle cx="250" cy="300" r="16" fill="#123d24"/><text x="250" y="307" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700" fill="#fbf8f1">3</text>
+<circle cx="340" cy="470" r="16" fill="#123d24"/><text x="340" y="477" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700" fill="#fbf8f1">4</text>
+<circle cx="410" cy="170" r="16" fill="#123d24"/><text x="410" y="177" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700" fill="#fbf8f1">5</text>
+<text x="250" y="152" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" fill="#17251c">Field</text>
+<path d="M600 470 C600 380 590 300 610 220" stroke="#4f9a2a" stroke-width="12" fill="none"/>
+<path d="M608 420 C540 400 510 360 480 320 C550 330 590 370 608 420z" fill="#6cb33a"/><path d="M610 380 C680 360 720 320 745 280 C680 290 630 330 610 380z" fill="#6cb33a"/>
+<ellipse cx="612" cy="215" rx="26" ry="22" fill="#8a6a2b"/><circle cx="604" cy="212" r="4" fill="#5b3a1a"/><circle cx="618" cy="220" r="4" fill="#5b3a1a"/><circle cx="612" cy="205" r="3" fill="#5b3a1a"/>
+<text x="612" y="182" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#17251c">Whorl: sawdust-like droppings</text>
+<ellipse cx="520" cy="330" rx="26" ry="9" fill="#fbf8f1" opacity=".85"/><ellipse cx="560" cy="350" rx="20" ry="7" fill="#fbf8f1" opacity=".85"/>
+<text x="520" y="300" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#17251c">“Window panes”</text>
+<text x="520" y="422" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#17251c">Ragged holes</text>
+<g transform="translate(900,300)"><path d="M-130 0 q30 -45 70 -20 t70 0 t70 0 t60 20 q-10 40 -60 36 t-70 0 t-70 0 t-70 -16z" fill="#8a7a4a"/><circle cx="150" cy="0" r="38" fill="#b7811a"/><path d="M135 -14 l15 14 l15 -14 M150 0 v20" stroke="#fbf8f1" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-50" cy="12" r="5" fill="#17251c"/><circle cx="-24" cy="12" r="5" fill="#17251c"/><circle cx="-50" cy="30" r="5" fill="#17251c"/><circle cx="-24" cy="30" r="5" fill="#17251c"/></g>
+<text x="900" y="400" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#17251c">Caterpillar: upside-down “Y” on the head</text>
+<text x="900" y="426" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="500" fill="#5d6b61">and 4 dark dots near the tail</text>
+<rect x="30" y="540" width="1140" height="105" rx="20" fill="#fff" stroke="#e4ded0"/>
+<circle cx="72" cy="582" r="20" fill="#6cb33a"/><text x="72" y="590" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#0b2716">1</text>
+<text x="102" y="570" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#17251c">Walk a W</text>
+<text x="102" y="592" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="500" fill="#5d6b61">5 stops across the field</text>
+<circle cx="352" cy="582" r="20" fill="#6cb33a"/><text x="352" y="590" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#0b2716">2</text>
+<text x="382" y="570" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#17251c">Check</text>
+<text x="382" y="592" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="500" fill="#5d6b61">10 plants at each stop</text>
+<circle cx="632" cy="582" r="20" fill="#6cb33a"/><text x="632" y="590" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#0b2716">3</text>
+<text x="662" y="570" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#17251c">Count</text>
+<text x="662" y="592" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="500" fill="#5d6b61">Plants with damage or</text>
+<text x="662" y="612" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="500" fill="#5d6b61">larvae</text>
+<circle cx="912" cy="582" r="20" fill="#6cb33a"/><text x="912" y="590" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#0b2716">4</text>
+<text x="942" y="570" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#17251c">Act</text>
+<text x="942" y="592" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="500" fill="#5d6b61">Over 1 in 5? Hand-pick or</text>
+<text x="942" y="612" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="500" fill="#5d6b61">spray at dusk</text>
+</svg>

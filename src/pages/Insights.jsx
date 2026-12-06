@@ -48,12 +48,12 @@ export default function Insights() {
   return (
     <div className="max-w-6xl mx-auto px-4 pt-5">
       <PageHeader title={t('insights.title')} subtitle={t('insights.subtitle')} />
-      <div className="grid gap-4 lg:grid-cols-[1fr_1.2fr]">
-        <div className="space-y-3">
+      <div className="grid gap-4 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+        <div className="space-y-3 min-w-0">
           <Field label={t('form.region')}><RegionSelect value={region} onChange={(r) => setRegion(r || 'Greater Accra')} allowEmpty={false} /></Field>
           <WeatherCard region={region} />
         </div>
-        <div className="space-y-4">
+        <div className="space-y-4 min-w-0">
           <Card className="p-5">
             <h2 className="font-bold text-forest-900 flex items-center gap-2"><CalendarRange className="h-5 w-5 text-leaf-600" />{t('insights.calendar')}</h2>
             <p className="text-xs text-muted mt-1">{t('insights.zone.' + zone)}</p>

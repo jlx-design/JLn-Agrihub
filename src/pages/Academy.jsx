@@ -20,7 +20,9 @@ export function Markdown({ text }) {
   const flush = () => { if (list) { blocks.push(list); list = null; } };
   lines.forEach((raw) => {
     const line = raw.trimEnd();
-    if (/^##\s+/.test(line)) { flush(); blocks.push({ t: 'h2', v: line.replace(/^##\s+/, '') }); }
+    const im = line.match(/^!\[(.*?)\]\((\S+?)(?:\s+"(.*)")?\)$/);
+    if (im) { flush(); blocks.push({ t: 'img', alt: im[1], src: im[2], cap: im[3] || '' }); }
+    else if (/^##\s+/.test(line)) { flush(); blocks.push({ t: 'h2', v: line.replace(/^##\s+/, '') }); }
     else if (/^###\s+/.test(line)) { flush(); blocks.push({ t: 'h3', v: line.replace(/^###\s+/, '') }); }
     else if (/^[-*]\s+/.test(line)) { if (!list || list.t !== 'ul') { flush(); list = { t: 'ul', v: [] }; } list.v.push(line.replace(/^[-*]\s+/, '')); }
     else if (/^\d+\.\s+/.test(line)) { if (!list || list.t !== 'ol') { flush(); list = { t: 'ol', v: [] }; } list.v.push(line.replace(/^\d+\.\s+/, '')); }
@@ -31,6 +33,12 @@ export function Markdown({ text }) {
   return (
     <div className="prose-agri">
       {blocks.map((b, i) => {
+        if (b.t === 'img') return (
+          <figure key={i} className="my-4 rounded-2xl overflow-hidden border border-line bg-white">
+            <img src={b.src} alt={b.alt} loading="lazy" referrerPolicy="no-referrer" className="w-full max-h-[22rem] object-cover bg-sand" onError={(e) => { e.currentTarget.closest('figure').style.display = 'none'; }} />
+            {b.cap && <figcaption className="px-3 py-2 text-xs text-muted">{b.cap}</figcaption>}
+          </figure>
+        );
         if (b.t === 'h2') return <h2 key={i}>{b.v}</h2>;
         if (b.t === 'h3') return <h3 key={i}>{b.v}</h3>;
         if (b.t === 'ul') return <ul key={i}>{b.v.map((x, j) => <li key={j}>{inline(x)}</li>)}</ul>;
@@ -108,7 +116,7 @@ export function Article({ params }) {
         <span className="text-xs font-semibold uppercase tracking-wide text-leaf-600">{t('acat.' + a.category)}</span>
         <h1 className="t-h1 text-forest-900 mt-1">{a.title}</h1>
         <div className="text-sm text-muted mt-1">{date(a.updated_at)} · {t('academy.minutes', { n: a.read_minutes })}</div>
-        {a.cover_url && <Img src={a.cover_url} className="mt-4 w-full h-56 rounded-3xl" />}
+        {a.cover_url && !(a.body || '').trim().startsWith('![') && <Img src={a.cover_url} className="mt-4 w-full h-56 rounded-3xl" />}
         {a.summary && <p className="mt-4 text-lg text-ink/85">{a.summary}</p>}
         <Card className="p-5 sm:p-7 mt-5"><Markdown text={a.body} /></Card>
         <div className="mt-4 rounded-2xl bg-gold-100/70 border border-gold-400/40 p-3 text-xs text-ink/80 flex gap-2"><Info className="h-4 w-4 shrink-0 text-gold-600" />{t('academy.disclaimer')}</div>

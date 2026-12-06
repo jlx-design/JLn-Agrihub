@@ -192,7 +192,7 @@ export default function Layout({ children }) {
 
       <main className={cx('flex-1 w-full', !hideChrome && 'pb-nav')}>{children}</main>
 
-      {!hideChrome && <Footer install={install} />}
+      {!hideChrome && path === '/' && <Footer install={install} />}
 
       {!hideChrome && (
         <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-line shadow-[0_-4px_16px_-8px_rgba(11,39,22,.18)] safe-bottom" aria-label="Bottom">

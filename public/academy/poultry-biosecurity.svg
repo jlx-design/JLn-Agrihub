@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Keep your flock safe">
+<rect width="1200" height="675" fill="#fbf8f1"/>
+<rect x="0" y="0" width="1200" height="96" fill="#123d24"/>
+<text x="40" y="46" font-family="Inter,Arial,sans-serif" font-size="34" font-weight="700" fill="#fbf8f1">Keep your flock safe</text>
+<text x="40" y="78" font-family="Inter,Arial,sans-serif" font-size="20" fill="#cfeab6">Simple biosecurity: control who and what comes in</text>
+<text x="1160" y="62" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" fill="#efbb47">JLn AgriHub · Agri Academy</text>
+<rect x="90" y="150" width="620" height="340" rx="14" fill="#f2ede1" stroke="#8a5a2b" stroke-width="5" stroke-dasharray="14 8"/>
+<path d="M470 480 v-90 h200 v90" fill="none"/>
+<ellipse cx="200" cy="360" rx="30" ry="22" fill="#fbf8f1" stroke="#b7811a" stroke-width="3"/><circle cx="226" cy="346" r="11" fill="#fbf8f1" stroke="#b7811a" stroke-width="3"/><polygon points="237,346 250,350 237,354" fill="#dc9f27"/><polygon points="222,334 226,326 230,334" fill="#c0392b"/>
+<ellipse cx="280" cy="420" rx="30" ry="22" fill="#fbf8f1" stroke="#b7811a" stroke-width="3"/><circle cx="306" cy="406" r="11" fill="#fbf8f1" stroke="#b7811a" stroke-width="3"/><polygon points="317,406 330,410 317,414" fill="#dc9f27"/><polygon points="302,394 306,386 310,394" fill="#c0392b"/>
+<ellipse cx="360" cy="330" rx="30" ry="22" fill="#fbf8f1" stroke="#b7811a" stroke-width="3"/><circle cx="386" cy="316" r="11" fill="#fbf8f1" stroke="#b7811a" stroke-width="3"/><polygon points="397,316 410,320 397,324" fill="#dc9f27"/><polygon points="382,304 386,296 390,304" fill="#c0392b"/>
+<ellipse cx="150" cy="430" rx="30" ry="22" fill="#fbf8f1" stroke="#b7811a" stroke-width="3"/><circle cx="176" cy="416" r="11" fill="#fbf8f1" stroke="#b7811a" stroke-width="3"/><polygon points="187,416 200,420 187,424" fill="#dc9f27"/><polygon points="172,404 176,396 180,404" fill="#c0392b"/>
+<ellipse cx="430" cy="440" rx="30" ry="22" fill="#fbf8f1" stroke="#b7811a" stroke-width="3"/><circle cx="456" cy="426" r="11" fill="#fbf8f1" stroke="#b7811a" stroke-width="3"/><polygon points="467,426 480,430 467,434" fill="#dc9f27"/><polygon points="452,414 456,406 460,414" fill="#c0392b"/>
+<rect x="520" y="170" width="150" height="90" rx="10" fill="#fff" stroke="#4a90b8" stroke-width="3"/><text x="595" y="208" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#23607e">Covered</text>
+<text x="595" y="234" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#23607e">feed &amp; water</text>
+<ellipse cx="760" cy="440" rx="80" ry="22" fill="#4a90b8" opacity=".6"/><text x="760" y="490" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#23607e">Foot bath at the door</text>
+<circle cx="900" cy="230" r="46" fill="#fff" stroke="#c0392b" stroke-width="6"/><line x1="868" y1="198" x2="932" y2="262" stroke="#c0392b" stroke-width="6"/><text x="900" y="310" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#17251c">Keep wild birds,</text>
+<text x="900" y="334" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#17251c">rodents and visitors out</text>
+<rect x="990" y="150" width="150" height="130" rx="14" fill="#fbefcf" stroke="#b7811a" stroke-width="3" stroke-dasharray="8 6"/><text x="1065" y="206" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#8a5a14">New birds</text>
+<text x="1065" y="232" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#8a5a14">kept apart</text>
+<text x="1065" y="258" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="500" fill="#8a5a14">for 2 weeks</text>
+<rect x="30" y="540" width="1140" height="105" rx="20" fill="#fff" stroke="#e4ded0"/>
+<circle cx="72" cy="582" r="20" fill="#6cb33a"/><text x="72" y="590" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#0b2716">1</text>
+<text x="102" y="570" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#17251c">Fence</text>
+<text x="102" y="592" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="500" fill="#5d6b61">Close the gaps, cover feed</text>
+<circle cx="352" cy="582" r="20" fill="#6cb33a"/><text x="352" y="590" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#0b2716">2</text>
+<text x="382" y="570" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#17251c">Foot bath</text>
+<text x="382" y="592" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="500" fill="#5d6b61">Clean boots at the door</text>
+<circle cx="632" cy="582" r="20" fill="#6cb33a"/><text x="632" y="590" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#0b2716">3</text>
+<text x="662" y="570" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#17251c">Quarantine</text>
+<text x="662" y="592" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="500" fill="#5d6b61">New birds apart 2 weeks</text>
+<circle cx="912" cy="582" r="20" fill="#6cb33a"/><text x="912" y="590" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" fill="#0b2716">4</text>
+<text x="942" y="570" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#17251c">Report</text>
+<text x="942" y="592" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="500" fill="#5d6b61">Many sick or dead? Call a</text>
+<text x="942" y="612" text-anchor="start" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="500" fill="#5d6b61">vet</text>
+</svg>
