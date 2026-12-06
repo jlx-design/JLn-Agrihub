@@ -36,7 +36,11 @@ export function SessionProvider({ children }) {
       const rows = await q(neon.from('sellers').select('*').eq('user_id', user.id).limit(1));
       seller = rows[0] || null;
     }
-    if (profile?.language && hasLang(profile.language)) setLang(profile.language);
+    // A language chosen on this device wins; the saved profile language is only used on a device that has never chosen one.
+    let chosen = null; try { chosen = localStorage.getItem('jln.langChosen') && localStorage.getItem('jln.lang'); } catch { /* ignore */ }
+    if (chosen && hasLang(chosen)) {
+      if (profile && profile.language !== chosen) { try { await neon.from('profiles').update({ language: chosen }).eq('id', user.id); } catch { /* ignore */ } }
+    } else if (profile?.language && hasLang(profile.language)) setLang(profile.language);
     return { profile: profile || null, seller };
   }, [setLang]);
 
