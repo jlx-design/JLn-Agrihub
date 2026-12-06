@@ -135,7 +135,7 @@ export function Logo({ size = 36, withText = true, light, className }) {
   return (
     <span className={cx('inline-flex items-center gap-2.5', className)}>
       <img src="icons/logo-192.webp" width={size} height={size} alt="" className="rounded-[22%] shadow-sm" style={{ width: size, height: size }} />
-      {withText && <span className={cx('font-bold tracking-tight leading-none', light ? 'text-cream' : 'text-forest-900')} style={{ fontSize: Math.round(size * 0.47), letterSpacing: '-0.02em' }}>JLn <span className={light ? 'text-gold-400' : 'text-leaf-600'}>AgriHub</span></span>}
+      {withText && <span className={cx('font-normal tracking-tight leading-none whitespace-nowrap', light ? 'text-cream' : 'text-forest-900')} style={{ fontSize: Math.round(size * 0.47), letterSpacing: '-0.02em' }}>JLn <span className={cx('font-bold', light ? 'text-gold-400' : 'text-leaf-600')}>AgriHub</span></span>}
     </span>
   );
 }
