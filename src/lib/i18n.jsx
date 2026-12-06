@@ -59,7 +59,9 @@ export function I18nProvider({ children }) {
     try { localStorage.setItem(KEY, code); localStorage.setItem(LANG_SEEN_KEY, '1'); } catch { /* ignore */ }
   }, []);
   const t = useCallback((key, vars) => {
-    let s = overrides[lang]?.[key] ?? DICTS[lang]?.[key] ?? overrides.en?.[key] ?? en[key] ?? key;
+    // Fante falls back to Twi (closely related) before English.
+    const near = lang === 'fat' ? 'ak' : null;
+    let s = overrides[lang]?.[key] ?? DICTS[lang]?.[key] ?? (near ? overrides[near]?.[key] ?? DICTS[near]?.[key] : undefined) ?? overrides.en?.[key] ?? en[key] ?? key;
     if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll('{' + k + '}', v);
     return s;
   }, [lang, rev]);
