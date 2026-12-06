@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@source "./";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-forest-950: #0b2716;
+  --color-forest-900: #123d24;
+  --color-forest-800: #17502f;
+  --color-forest-700: #1d6339;
+  --color-forest-600: #267a46;
+  --color-leaf-600: #4f9a2a;
+  --color-leaf-500: #6cb33a;
+  --color-leaf-400: #8acb57;
+  --color-leaf-200: #cfeab6;
+  --color-leaf-100: #e9f5dd;
+  --color-leaf-50: #f4faee;
+  --color-gold-600: #b7811a;
+  --color-gold-500: #dc9f27;
+  --color-gold-400: #efbb47;
+  --color-gold-100: #fbefcf;
+  --color-cream: #fbf8f1;
+  --color-sand: #f2ede1;
+  --color-ink: #17251c;
+  --color-muted: #5d6b61;
+  --color-line: #e4ded0;
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+  --shadow-card: 0 1px 2px rgba(18, 61, 36, 0.05), 0 6px 20px -8px rgba(18, 61, 36, 0.16);
+  --shadow-float: 0 10px 30px -10px rgba(11, 39, 22, 0.35);
+}
+
+html { -webkit-tap-highlight-color: transparent; }
+body {
+  @apply bg-cream text-ink font-sans antialiased;
+  min-height: 100dvh;
+}
+:focus-visible { outline: 3px solid var(--color-gold-400); outline-offset: 2px; border-radius: 6px; }
+input, select, textarea, button { font: inherit; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.pb-nav { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+@media (min-width: 1024px) { .pb-nav { padding-bottom: 3rem; } }
+
+.prose-agri h2 { @apply text-lg font-bold text-forest-900 mt-6 mb-2; }
+.prose-agri h3 { @apply text-base font-bold text-forest-900 mt-4 mb-1; }
+.prose-agri p { @apply mb-3 leading-relaxed text-ink/90; }
+.prose-agri ul { @apply list-disc pl-5 mb-3 space-y-1; }
+.prose-agri ol { @apply list-decimal pl-5 mb-3 space-y-1; }
+.prose-agri strong { @apply font-semibold text-forest-900; }
+
+.hero-pattern {
+  background-image:
+    radial-gradient(circle at 85% 15%, rgba(239, 187, 71, 0.35), transparent 40%),
+    radial-gradient(circle at 10% 90%, rgba(108, 179, 58, 0.35), transparent 45%);
+}
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fade-up 0.25s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .fade-up { animation: none; } }

@@ -1,0 +1,116 @@
+import { useCallback, useEffect, useState } from 'react';
+import { Wheat, Carrot, Apple, Sprout, Beef, Egg, Fish, Package, FlaskConical, Wrench, Tractor, Truck, Heart, MapPin } from 'lucide-react';
+import { Link, navigate } from '../lib/router';
+import { useT } from '../lib/i18n';
+import { useSession } from '../lib/session';
+import { neon, q } from '../lib/neon';
+import { money, num } from '../lib/format';
+import { Img, Verified, cx, useToast } from './ui';
+
+const ICONS = { wheat: Wheat, carrot: Carrot, apple: Apple, sprout: Sprout, beef: Beef, egg: Egg, fish: Fish, package: Package, flask: FlaskConical, wrench: Wrench, tractor: Tractor, truck: Truck };
+export const CatIcon = ({ name, className }) => { const I = ICONS[name] || Sprout; return <I className={className} aria-hidden />; };
+
+let catCache = null;
+export function useCategories() {
+  const [cats, setCats] = useState(catCache || []);
+  useEffect(() => {
+    if (catCache) return;
+    q(neon.from('categories').select('*').eq('active', true).order('sort')).then((c) => { catCache = c; setCats(c); }).catch(() => {});
+  }, []);
+  return cats;
+}
+
+// Favourites for the signed-in user, shared across the page.
+let favSet = null;
+const favListeners = new Set();
+export function useFavorites() {
+  const { user } = useSession();
+  const [, force] = useState(0);
+  useEffect(() => {
+    const l = () => force((x) => x + 1);
+    favListeners.add(l);
+    if (user && !favSet) {
+      favSet = new Set();
+      q(neon.from('favorites').select('product_id')).then((rows) => { favSet = new Set(rows.map((r) => r.product_id)); favListeners.forEach((f) => f()); }).catch(() => {});
+    }
+    if (!user) favSet = null;
+    return () => favListeners.delete(l);
+  }, [user]);
+  const toggle = useCallback(async (id) => {
+    if (!user) { navigate('/signin?next=' + encodeURIComponent('/product/' + id)); return; }
+    favSet = favSet || new Set();
+    const on = favSet.has(id);
+    on ? favSet.delete(id) : favSet.add(id);
+    favListeners.forEach((f) => f());
+    try {
+      if (on) await q(neon.from('favorites').delete().eq('product_id', id));
+      else await q(neon.from('favorites').insert({ product_id: id }));
+    } catch (e) {
+      on ? favSet.add(id) : favSet.delete(id);
+      favListeners.forEach((f) => f());
+      throw e;
+    }
+    return !on;
+  }, [user]);
+  return { has: (id) => !!favSet?.has(id), toggle };
+}
+
+export function FavButton({ id, className }) {
+  const t = useT();
+  const toast = useToast();
+  const { has, toggle } = useFavorites();
+  const on = has(id);
+  return (
+    <button
+      onClick={async (e) => { e.preventDefault(); e.stopPropagation(); try { const r = await toggle(id); if (r !== undefined) toast(r ? t('fav.added') : t('fav.removed')); } catch (err) { toast(t(err.message), 'error'); } }}
+      aria-pressed={on} aria-label={on ? t('fav.remove') : t('fav.add')}
+      className={cx('h-9 w-9 rounded-full bg-white/95 shadow flex items-center justify-center transition active:scale-90', className)}>
+      <Heart className={cx('h-[18px] w-[18px]', on ? 'fill-red-500 text-red-500' : 'text-forest-900')} />
+    </button>
+  );
+}
+
+export const PRODUCT_SELECT = 'id,name,price,unit,quantity_available,min_order,images,category,kind,status,region,created_at,seller:sellers(id,name,verification_status,seller_type,region)';
+
+export function ProductCard({ p }) {
+  const t = useT();
+  const soldOut = p.status === 'sold_out' || (p.kind === 'product' && Number(p.quantity_available) <= 0);
+  return (
+    <Link to={'/product/' + p.id} className="group block bg-white rounded-2xl shadow-card border border-line/60 overflow-hidden hover:-translate-y-0.5 transition">
+      <div className="relative aspect-[4/3]">
+        <Img src={p.images?.[0]} alt={p.name} className="h-full w-full" />
+        <FavButton id={p.id} className="absolute top-2 right-2" />
+        {soldOut && <span className="absolute left-2 top-2 rounded-full bg-forest-950/80 text-cream text-[11px] font-semibold px-2 py-0.5">{t('product.soldOut')}</span>}
+        {p.kind === 'service' && <span className="absolute left-2 top-2 rounded-full bg-gold-400 text-forest-950 text-[11px] font-semibold px-2 py-0.5">{t('product.service')}</span>}
+      </div>
+      <div className="p-3">
+        <div className="font-bold text-forest-900 leading-snug line-clamp-2 min-h-[2.5rem]">{p.name}</div>
+        <div className="mt-1 flex items-baseline gap-1">
+          <span className="font-extrabold text-forest-800">{money(p.price)}</span>
+          <span className="text-xs text-muted">/ {t('unit.' + p.unit) === 'unit.' + p.unit ? p.unit : t('unit.' + p.unit)}</span>
+        </div>
+        <div className="mt-1.5 flex items-center gap-1 text-xs text-muted min-w-0">
+          <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden /><span className="truncate">{p.region || p.seller?.region}</span>
+        </div>
+        {p.seller && (
+          <div className="mt-1 flex items-center gap-1.5 text-xs text-forest-800 min-w-0">
+            <span className="truncate font-semibold">{p.seller.name}</span><Verified status={p.seller.verification_status} compact />
+          </div>
+        )}
+        {p.kind === 'product' && !soldOut && <div className="mt-1 text-[11px] text-muted">{t('product.available', { n: num(p.quantity_available), unit: p.unit })}</div>}
+      </div>
+    </Link>
+  );
+}
+
+export function ProductGrid({ items }) {
+  return <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">{items.map((p) => <ProductCard key={p.id} p={p} />)}</div>;
+}
+
+export function ProductSkeletons({ n = 8 }) {
+  return (
+    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+      {Array.from({ length: n }).map((_, i) => <div key={i} className="rounded-2xl bg-white border border-line/60 overflow-hidden"><div className="aspect-[4/3] bg-sand animate-pulse" /><div className="p-3 space-y-2"><div className="h-4 bg-sand rounded animate-pulse" /><div className="h-4 w-1/2 bg-sand rounded animate-pulse" /></div></div>)}
+    </div>
+  );
+}
