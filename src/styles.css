@@ -32,7 +32,13 @@
   --shadow-float: 0 10px 30px -10px rgba(11, 39, 22, 0.35);
 }
 
-html { -webkit-tap-highlight-color: transparent; }
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: hidden; overscroll-behavior-x: none; max-width: 100%; }
+html, body { overflow-x: clip; }
+/* iOS/Android zoom the page when a field under 16px is focused, which shifts the layout sideways. Keep fields at 16px on touch screens. */
+@media (pointer: coarse) {
+  input, select, textarea { font-size: 16px !important; }
+}
+input, select, textarea { max-width: 100%; }
 body {
   @apply bg-cream text-ink font-sans antialiased;
   min-height: 100dvh;
