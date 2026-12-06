@@ -7,6 +7,8 @@ import { useI18n, LANGUAGES } from '../lib/i18n';
 import { neon } from '../lib/neon';
 import { Logo, cx, Avatar } from './ui';
 import { BRAND } from '../lib/config';
+import { ThemeButton } from './ThemePicker';
+import { useSettings } from '../lib/settings';
 
 function useUnread(user) {
   const [counts, setCounts] = useState({ notes: 0, messages: 0 });
@@ -71,6 +73,8 @@ export default function Layout({ children }) {
   const counts = useUnread(user);
   const { count: cartCount } = useCart();
   const install = useInstall();
+  const settings = useSettings();
+  const note = settings.announcement?.enabled && settings.announcement?.text ? settings.announcement.text : '';
   const [menu, setMenu] = useState(false);
   useEffect(() => setMenu(false), [path]);
 
@@ -106,6 +110,7 @@ export default function Layout({ children }) {
             </nav>
             <div className="flex-1" />
             <Link to="/search" className="h-10 w-10 rounded-full hover:bg-sand flex items-center justify-center" aria-label={t('nav.search')}><Search className="h-5 w-5 text-forest-900" /></Link>
+            <ThemeButton className="hidden sm:flex" />
             <Link to="/cart" className="relative hidden lg:flex h-10 w-10 rounded-full hover:bg-sand items-center justify-center" aria-label={t('nav.cart')}>
               <ShoppingCart className="h-5 w-5 text-forest-900" />
               {cartCount > 0 && <span className="absolute top-1.5 right-1 min-w-4 h-4 px-1 rounded-full bg-gold-500 text-[10px] font-bold text-forest-950 flex items-center justify-center">{cartCount}</span>}
@@ -143,6 +148,7 @@ export default function Layout({ children }) {
           </div>
         </header>
       )}
+      {!hideChrome && note && <div className="bg-gold-400 text-forest-950 text-[13px] font-medium text-center px-4 py-2" role="status">{note}</div>}
 
       {menu && (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true">
@@ -169,7 +175,7 @@ export default function Layout({ children }) {
                 {isAdmin && <Link to="/admin" className="px-3 py-3 rounded-xl font-semibold hover:bg-white/10 inline-flex items-center gap-2"><Shield className="h-4 w-4" />{t('nav.admin')}</Link>}
               </>}
             </nav>
-            <div className="mt-5"><LanguagePicker className="text-cream" /></div>
+            <div className="mt-5 flex flex-wrap items-center gap-2"><LanguagePicker className="text-cream" /><ThemeButton light label={t('theme.title')} className="border border-white/20" /></div>
             {install && <button onClick={install} className="mt-4 inline-flex items-center gap-2 rounded-xl bg-gold-400 text-forest-950 font-semibold px-4 h-11"><Download className="h-4 w-4" />{t('pwa.install')}</button>}
             <div className="flex-1" />
             {user ? (

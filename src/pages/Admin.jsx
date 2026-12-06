@@ -9,18 +9,22 @@ import { date, money, num } from '../lib/format';
 import { Avatar, Badge, Button, Card, Empty, ErrorBox, Field, Img, Input, Loading, Modal, Select, Stat, StatusBadge, Tabs, Textarea, useToast } from '../components/ui';
 import { CatIcon } from '../components/market';
 import { Markdown } from './Academy';
+import { AnalyticsTab, UsersPro, ReviewsTab, SettingsTab } from './AdminExtra';
 
 export default function Admin({ params }) {
   const t = useT();
   const tab = params.tab || 'overview';
-  const tabs = ['overview', 'verify', 'users', 'listings', 'orders', 'categories', 'content', 'translations', 'audit'].map((v) => ({ value: v, label: t('admin.tab.' + v) }));
+  const tabs = ['overview', 'analytics', 'verify', 'users', 'listings', 'orders', 'reviews', 'categories', 'content', 'translations', 'settings', 'audit'].map((v) => ({ value: v, label: t('admin.tab.' + v) }));
   return (
     <div className="max-w-6xl mx-auto px-4 pt-5">
       <h1 className="t-h1 text-forest-900 mb-4 flex items-center gap-2"><ShieldCheck className="h-6 w-6 text-leaf-600" />{t('admin.title')}</h1>
       <Tabs tabs={tabs} value={tab} onChange={(v) => navigate(v === 'overview' ? '/admin' : '/admin/' + v, { replace: true })} />
       {tab === 'overview' && <Overview />}
       {tab === 'verify' && <Verify />}
-      {tab === 'users' && <UsersTab />}
+      {tab === 'analytics' && <AnalyticsTab />}
+      {tab === 'users' && <UsersPro />}
+      {tab === 'reviews' && <ReviewsTab />}
+      {tab === 'settings' && <SettingsTab />}
       {tab === 'listings' && <ListingsTab />}
       {tab === 'orders' && <OrdersTab />}
       {tab === 'categories' && <CategoriesTab />}

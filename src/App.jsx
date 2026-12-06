@@ -1,6 +1,7 @@
 import { Component, useEffect } from 'react';
 import { RouterProvider, useRoute, match, navigate } from './lib/router';
-import { I18nProvider, useT } from './lib/i18n';
+import { I18nProvider, useT, useI18n } from './lib/i18n';
+import { trackView } from './lib/track';
 import { SessionProvider, useSession } from './lib/session';
 import { ToastProvider, Loading, Empty, LinkButton } from './components/ui';
 import Layout from './components/Layout';
@@ -74,6 +75,8 @@ function Router() {
   const s = useSession();
   const t = useT();
   const hit = resolve(path);
+  const { lang } = useI18n();
+  useEffect(() => { trackView(path, lang); }, [path]);
 
   useEffect(() => {
     const splash = document.getElementById('splash');

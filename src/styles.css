@@ -97,3 +97,13 @@ input, select, textarea, button { font: inherit; }
 @keyframes fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .fade-up { animation: fade-up 0.25s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .fade-up { animation: none; } }
+
+/* ---------- Dark theme ("Night") adjustments ---------- */
+html[data-dark] { color-scheme: dark; }
+html[data-dark] .bg-white { background-color: var(--surface); }
+html[data-dark] .bg-white\/80, html[data-dark] .bg-white\/90, html[data-dark] .bg-white\/95 { background-color: color-mix(in srgb, var(--surface) 88%, transparent); }
+html[data-dark] .text-forest-900, html[data-dark] .text-forest-800, html[data-dark] .text-forest-700 { color: var(--color-ink); }
+html[data-dark] .hero-pattern, html[data-dark] .bg-forest-900 .text-forest-900 { color: inherit; }
+html[data-dark] input, html[data-dark] select, html[data-dark] textarea { color: var(--color-ink); }
+html[data-dark] .bg-forest-800, html[data-dark] .bg-forest-900, html[data-dark] .bg-forest-700 { color: #fbf8f1; }
+html[data-dark] .bg-forest-800 .text-forest-900, html[data-dark] .bg-forest-900 .text-forest-900 { color: #fbf8f1; }
