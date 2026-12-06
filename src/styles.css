@@ -43,8 +43,9 @@ input, select, textarea, button { font: inherit; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
-.pb-nav { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
-@media (min-width: 1024px) { .pb-nav { padding-bottom: 3rem; } }
+.pb-nav { padding-bottom: 1.5rem; }
+.has-bottom-nav { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+@media (min-width: 1024px) { .has-bottom-nav { padding-bottom: 0; } }
 
 .prose-agri h2 { @apply text-lg font-bold text-forest-900 mt-6 mb-2; }
 .prose-agri h3 { @apply text-base font-bold text-forest-900 mt-4 mb-1; }

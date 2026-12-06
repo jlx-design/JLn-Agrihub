@@ -118,7 +118,7 @@ export function OrderDetail({ params }) {
             <h2 className="font-bold text-forest-900 mb-1">{t('order.delivery')}</h2>
             <div className="flex gap-2">{o.delivery_method === 'delivery' ? <Truck className="h-4 w-4 text-muted" /> : <Store className="h-4 w-4 text-muted" />}{t('delivery.' + o.delivery_method)}</div>
             {o.delivery_address && <div className="flex gap-2"><MapPin className="h-4 w-4 text-muted shrink-0" />{o.delivery_address}</div>}
-            {o.preferred_date && <div className="flex gap-2"><CalendarDays className="h-4 w-4 text-muted" />{date(o.preferred_date)}</div>}
+            {(o.preferred_date || o.delivery_slot) && <div className="flex gap-2"><CalendarDays className="h-4 w-4 text-muted" />{[o.preferred_date && date(o.preferred_date), o.delivery_slot && t('slot.' + o.delivery_slot)].filter(Boolean).join(' · ')}</div>}
             {(amSeller || isAdmin) && <div className="flex gap-2"><Phone className="h-4 w-4 text-muted" /><a href={'tel:' + o.buyer_phone} className="font-semibold text-forest-800">{o.buyer_name} · {o.buyer_phone}</a></div>}
             {o.note && <div className="rounded-xl bg-leaf-50 p-3"><div className="text-xs text-muted">{t('order.buyerNote')}</div>{o.note}</div>}
             {o.seller_note && <div className="rounded-xl bg-gold-100/60 p-3"><div className="text-xs text-muted">{t('order.sellerNote')}</div>{o.seller_note}</div>}
@@ -136,6 +136,7 @@ export function OrderDetail({ params }) {
               {amBuyer && o.status === 'pending' && <p className="text-xs text-muted mt-3">{t('order.waitingSeller')}</p>}
             </Card>
           )}
+          {amBuyer && o.status === 'completed' && <ReviewBox o={o} />}
           {isAdmin && !amSeller && !amBuyer && <AdminStatus o={o} onDone={load} />}
         </div>
 
@@ -233,6 +234,33 @@ function AdminStatus({ o, onDone }) {
       <h2 className="font-bold text-forest-900 mb-2 flex items-center gap-2"><CheckCircle2 className="h-5 w-5 text-gold-500" />{t('admin.overrideStatus')}</h2>
       <div className="flex gap-2"><Select value={s} onChange={(e) => setS(e.target.value)}>{STATUSES.map((x) => <option key={x} value={x}>{t('status.' + x)}</option>)}</Select><Button loading={busy} onClick={save} disabled={s === o.status}>{t('common.save')}</Button></div>
       <p className="text-xs text-muted mt-2">{t('admin.overrideNote')}</p>
+    </Card>
+  );
+}
+
+function ReviewBox({ o }) {
+  const t = useT();
+  const toast = useToast();
+  const [existing, setExisting] = useState(undefined);
+  const [rating, setRating] = useState(0);
+  const [comment, setComment] = useState('');
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { q(neon.from('reviews').select('*').eq('enquiry_id', o.id).limit(1)).then((r) => setExisting(r[0] || null)).catch(() => setExisting(null)); }, [o.id]);
+  if (existing === undefined) return null;
+  if (existing) return <Card className="p-4"><h2 className="font-bold text-forest-900">{t('review.yours')}</h2><div className="mt-1 text-gold-500 text-lg">{'★'.repeat(existing.rating)}<span className="text-line">{'★'.repeat(5 - existing.rating)}</span></div>{existing.comment && <p className="text-sm mt-1">{existing.comment}</p>}</Card>;
+  const save = async () => {
+    if (!rating) return toast(t('review.pick'), 'error');
+    setBusy(true);
+    try { const r = await q(neon.from('reviews').insert({ enquiry_id: o.id, seller_id: o.seller_id, author_name: o.buyer_name, rating, comment: comment.trim() || null }).select('*')); setExisting(r[0]); toast(t('review.thanks')); } catch (e) { toast(t(e.message), 'error'); } finally { setBusy(false); }
+  };
+  return (
+    <Card className="p-4">
+      <h2 className="font-bold text-forest-900">{t('review.title')}</h2>
+      <div className="flex gap-1 mt-2" role="radiogroup" aria-label={t('review.title')}>
+        {[1, 2, 3, 4, 5].map((i) => <button key={i} type="button" role="radio" aria-checked={rating === i} onClick={() => setRating(i)} className={cx('text-3xl leading-none', i <= rating ? 'text-gold-400' : 'text-line')} aria-label={i + ' / 5'}>★</button>)}
+      </div>
+      <Textarea rows={2} className="mt-3" maxLength={1000} placeholder={t('review.placeholder')} value={comment} onChange={(e) => setComment(e.target.value)} />
+      <Button className="mt-3" loading={busy} onClick={save}>{t('review.submit')}</Button>
     </Card>
   );
 }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Users, Sprout, Wrench, ShieldCheck, Package, ClipboardList, BadgeCheck, EyeOff, Eye, Plus, Pencil, Trash2, Search } from 'lucide-react';
-import { useT } from '../lib/i18n';
+import { useT, builtIn, LANGUAGES } from '../lib/i18n';
 import { useSession } from '../lib/session';
 import { Link, navigate } from '../lib/router';
 import { neon, q } from '../lib/neon';
@@ -13,7 +13,7 @@ import { Markdown } from './Academy';
 export default function Admin({ params }) {
   const t = useT();
   const tab = params.tab || 'overview';
-  const tabs = ['overview', 'verify', 'users', 'listings', 'orders', 'categories', 'content', 'audit'].map((v) => ({ value: v, label: t('admin.tab.' + v) }));
+  const tabs = ['overview', 'verify', 'users', 'listings', 'orders', 'categories', 'content', 'translations', 'audit'].map((v) => ({ value: v, label: t('admin.tab.' + v) }));
   return (
     <div className="max-w-6xl mx-auto px-4 pt-5">
       <h1 className="text-2xl font-extrabold text-forest-900 mb-4 flex items-center gap-2"><ShieldCheck className="h-6 w-6 text-leaf-600" />{t('admin.title')}</h1>
@@ -25,6 +25,7 @@ export default function Admin({ params }) {
       {tab === 'orders' && <OrdersTab />}
       {tab === 'categories' && <CategoriesTab />}
       {tab === 'content' && <ContentTab />}
+      {tab === 'translations' && <TranslationsTab />}
       {tab === 'audit' && <AuditTab />}
     </div>
   );
@@ -343,5 +344,63 @@ function AuditTab() {
         <tr key={a.id}><td className="p-3 whitespace-nowrap">{new Date(a.created_at).toLocaleString()}</td><td>{a.action}</td><td className="font-mono text-xs">{a.target_type}:{(a.target_id || '').slice(0, 8)}</td><td className="text-xs text-muted">{JSON.stringify(a.details)}</td></tr>
       ))}</tbody>
     </table></Card>
+  );
+}
+
+function TranslationsTab() {
+  const t = useT();
+  const toast = useToast();
+  const [lang, setLang] = useState('ak');
+  const [s, setS] = useState('');
+  const [missing, setMissing] = useState(false);
+  const [limit, setLimit] = useState(60);
+  const { data, error, load } = useLoad(() => q(neon.from('translations').select('key,text').eq('language', lang)), [lang]);
+  const [draft, setDraft] = useState({});
+  if (error) return <ErrorBox error={error} onRetry={load} />;
+  if (!data) return <Loading />;
+  const saved = Object.fromEntries(data.map((r) => [r.key, r.text]));
+  const en = builtIn.en;
+  const keys = Object.keys(en).filter((k) => {
+    const cur = saved[k] ?? builtIn[lang]?.[k] ?? '';
+    if (missing && cur) return false;
+    const x = s.toLowerCase();
+    return !x || k.toLowerCase().includes(x) || en[k].toLowerCase().includes(x) || cur.toLowerCase().includes(x);
+  });
+  const done = Object.keys(en).filter((k) => saved[k] ?? builtIn[lang]?.[k]).length;
+  const save = async (k) => {
+    const text = (draft[k] ?? '').trim();
+    try {
+      if (!text) await q(neon.from('translations').delete().eq('language', lang).eq('key', k));
+      else await q(neon.from('translations').upsert({ language: lang, key: k, text }));
+      toast(t('admin.saved')); setDraft((d) => { const n = { ...d }; delete n[k]; return n; }); load();
+      window.dispatchEvent(new Event('jln:translations'));
+    } catch (e) { toast(t(e.message), 'error'); }
+  };
+  return (
+    <div>
+      <div className="flex flex-col sm:flex-row gap-2 mb-3">
+        <Select value={lang} onChange={(e) => { setLang(e.target.value); setDraft({}); }} className="sm:max-w-56">{LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.native} — {l.name}</option>)}</Select>
+        <div className="relative flex-1"><Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted" /><Input value={s} onChange={(e) => setS(e.target.value)} placeholder={t('admin.searchText')} className="pl-9" /></div>
+        <label className="flex items-center gap-2 text-sm font-semibold px-2"><input type="checkbox" className="h-5 w-5 accent-forest-700" checked={missing} onChange={(e) => setMissing(e.target.checked)} />{t('admin.missingOnly')}</label>
+      </div>
+      <p className="text-xs text-muted mb-3">{t('admin.translated', { done, total: Object.keys(en).length })} · {t('admin.translationsHint')}</p>
+      <Card className="divide-y divide-line/70">
+        {keys.slice(0, limit).map((k) => {
+          const cur = saved[k] ?? builtIn[lang]?.[k] ?? '';
+          const val = draft[k] ?? cur;
+          return (
+            <div key={k} className="p-3">
+              <div className="text-[11px] font-mono text-muted">{k}{saved[k] != null && <Badge tone="gold" className="ml-2">{t('admin.edited')}</Badge>}</div>
+              <div className="text-sm text-ink/80 mt-0.5">{en[k]}</div>
+              <div className="mt-2 flex gap-2">
+                <Input value={val} onChange={(e) => setDraft({ ...draft, [k]: e.target.value })} placeholder={t('admin.typeTranslation')} className="h-10" />
+                <Button size="sm" className="h-10" disabled={draft[k] === undefined} onClick={() => save(k)}>{t('common.save')}</Button>
+              </div>
+            </div>
+          );
+        })}
+      </Card>
+      {keys.length > limit && <div className="flex justify-center mt-4"><Button variant="secondary" onClick={() => setLimit(limit + 60)}>{t('common.loadMore')}</Button></div>}
+    </div>
   );
 }

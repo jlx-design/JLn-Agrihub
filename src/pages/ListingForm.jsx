@@ -103,7 +103,7 @@ export default function ListingForm({ params }) {
           </label>
         </Card>
         <ErrorBox error={err} />
-        <div className="flex gap-2 sticky bottom-24 lg:bottom-4">
+        <div className="flex gap-2 sticky bottom-20 lg:bottom-4">
           <Button variant="secondary" size="lg" onClick={() => history.back()}>{t('common.cancel')}</Button>
           <Button type="submit" size="lg" className="flex-1 shadow-float" loading={busy}>{editing ? t('common.saveChanges') : t('listing.publish')}</Button>
         </div>

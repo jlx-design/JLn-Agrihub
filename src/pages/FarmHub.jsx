@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Plus, Package, ClipboardList, Sprout, Wallet, Eye, EyeOff, Pencil, Trash2, CheckCircle2, Circle, CalendarDays, Wheat, BadgeCheck, TrendingUp, AlertTriangle } from 'lucide-react';
+import { Upload, Plus, Package, ClipboardList, Sprout, Wallet, Eye, EyeOff, Pencil, Trash2, CheckCircle2, Circle, CalendarDays, Wheat, BadgeCheck, TrendingUp, AlertTriangle } from 'lucide-react';
 import { useT } from '../lib/i18n';
 import { useSession } from '../lib/session';
 import { Link, navigate } from '../lib/router';
@@ -134,11 +134,16 @@ function Listings() {
     if (!confirm(t('listing.confirmDelete'))) return;
     try { await q(neon.from('products').delete().eq('id', p.id)); toast(t('listing.deleted')); load(); } catch (e) { toast(t(e.message), 'error'); }
   };
+  const [bulk, setBulk] = useState(false);
   if (error) return <ErrorBox error={error} onRetry={load} />;
   if (!items) return <Loading />;
-  if (!items.length) return <Card><Empty icon={Package} title={t('listing.none')} text={t('listing.noneText')} action={<LinkButton href="#/farm/listings/new"><Plus className="h-4 w-4" />{t('listing.add')}</LinkButton>} /></Card>;
+  const bulkBtn = <Button size="sm" variant="secondary" onClick={() => setBulk(true)}><Upload className="h-4 w-4" />{t('bulk.button')}</Button>;
+  const bulkModal = bulk && <BulkUpload onClose={() => setBulk(false)} onDone={() => { setBulk(false); load(); }} />;
+  if (!items.length) return <><Card><Empty icon={Package} title={t('listing.none')} text={t('listing.noneText')} action={<div className="flex gap-2"><LinkButton href="#/farm/listings/new"><Plus className="h-4 w-4" />{t('listing.add')}</LinkButton>{bulkBtn}</div>} /></Card>{bulkModal}</>;
   return (
     <div className="space-y-3">
+      <div className="flex justify-end">{bulkBtn}</div>
+      {bulkModal}
       {items.map((p) => (
         <Card key={p.id} className="p-3 flex gap-3">
           <Link to={'/product/' + p.id} className="shrink-0"><Img src={p.images?.[0]} className="h-20 w-20 rounded-xl" /></Link>
@@ -403,6 +408,63 @@ function RecordModal({ modal, crops, onClose, onSaved }) {
         <Field label={t('records.notes')}><Textarea rows={2} value={v.notes || ''} onChange={set('notes')} /></Field>
         <ErrorBox error={err} />
       </form>
+    </Modal>
+  );
+}
+
+function parseCsv(text) {
+  const rows = []; let row = []; let cur = ''; let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) { if (c === '"' && text[i + 1] === '"') { cur += '"'; i++; } else if (c === '"') quoted = false; else cur += c; }
+    else if (c === '"') quoted = true;
+    else if (c === ',') { row.push(cur); cur = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cur); cur = ''; if (row.some((x) => x.trim())) rows.push(row); row = []; }
+    else cur += c;
+  }
+  row.push(cur); if (row.some((x) => x.trim())) rows.push(row);
+  return rows;
+}
+
+function BulkUpload({ onClose, onDone }) {
+  const t = useT();
+  const toast = useToast();
+  const { seller } = useSession();
+  const [text, setText] = useState('name,category,price,unit,quantity,min_order,description\n');
+  const [busy, setBusy] = useState(false);
+  const [report, setReport] = useState(null);
+  const file = async (e) => { const f = e.target.files?.[0]; if (f) setText(await f.text()); };
+  const run = async () => {
+    const rows = parseCsv(text);
+    const head = (rows.shift() || []).map((h) => h.trim().toLowerCase());
+    const idx = (n) => head.indexOf(n);
+    if (idx('name') < 0 || idx('price') < 0 || idx('category') < 0) return setReport({ ok: 0, errors: [t('bulk.headerError')] });
+    setBusy(true);
+    let ok = 0; const errors = [];
+    for (const [n, r] of rows.entries()) {
+      const get = (k) => (idx(k) >= 0 ? (r[idx(k)] || '').trim() : '');
+      const qty = Number(get('quantity') || 0);
+      try {
+        await q(neon.from('products').insert({
+          seller_id: seller.id, kind: 'product', name: get('name'), category: get('category').toLowerCase(), price: Number(get('price')),
+          unit: get('unit') || 'kg', quantity_available: qty, min_order: Number(get('min_order') || 1), description: get('description') || null,
+          region: seller.region, status: qty > 0 ? 'active' : 'sold_out',
+        }));
+        ok++;
+      } catch (e) { errors.push(t('bulk.row', { n: n + 2 }) + ': ' + t(e.message)); }
+    }
+    setBusy(false); setReport({ ok, errors });
+    if (ok) toast(t('bulk.done', { n: ok }));
+  };
+  return (
+    <Modal open onClose={report?.ok ? onDone : onClose} title={t('bulk.title')} footer={<><Button variant="secondary" onClick={report?.ok ? onDone : onClose}>{t('common.close')}</Button><Button loading={busy} onClick={run}>{t('bulk.import')}</Button></>}>
+      <div className="space-y-3">
+        <p className="text-sm text-muted">{t('bulk.help')}</p>
+        <p className="text-xs text-muted">{t('bulk.categories')}: grains, vegetables, fruits, tubers, legumes, livestock, poultry, fish, processed, other_produce, seeds, fertilizers, tools</p>
+        <input type="file" accept=".csv,text/csv" onChange={file} className="text-sm" aria-label={t('bulk.file')} />
+        <Textarea rows={8} value={text} onChange={(e) => setText(e.target.value)} className="font-mono text-xs" />
+        {report && <div className="rounded-xl bg-sand/70 p-3 text-sm"><div className="font-semibold">{t('bulk.done', { n: report.ok })}</div>{report.errors.map((x) => <div key={x} className="text-red-700 text-xs mt-1">{x}</div>)}</div>}
+      </div>
     </Modal>
   );
 }

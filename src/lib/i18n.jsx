@@ -30,19 +30,39 @@ function initial() {
   return 'en';
 }
 
+// Admin-edited strings from the database override the built-in language files.
+const overrides = {};
+export async function loadOverrides() {
+  try {
+    const { neon } = await import('./neon');
+    const { data } = await neon.from('translations').select('language,key,text').limit(10000);
+    for (const k of Object.keys(overrides)) delete overrides[k];
+    (data || []).forEach((r) => { (overrides[r.language] = overrides[r.language] || {})[r.key] = r.text; });
+  } catch { /* offline: built-in strings still work */ }
+}
+export const builtIn = DICTS;
+export const LANG_SEEN_KEY = 'jln.langChosen';
+
 export function I18nProvider({ children }) {
   const [lang, setLangState] = useState(initial);
+  const [rev, setRev] = useState(0);
   useEffect(() => { document.documentElement.lang = lang === 'fat' ? 'ak' : lang; }, [lang]);
+  useEffect(() => {
+    const go = () => loadOverrides().then(() => setRev((r) => r + 1));
+    go();
+    window.addEventListener('jln:translations', go);
+    return () => window.removeEventListener('jln:translations', go);
+  }, []);
   const setLang = useCallback((code) => {
     if (!DICTS[code]) return;
     setLangState(code);
-    try { localStorage.setItem(KEY, code); } catch { /* ignore */ }
+    try { localStorage.setItem(KEY, code); localStorage.setItem(LANG_SEEN_KEY, '1'); } catch { /* ignore */ }
   }, []);
   const t = useCallback((key, vars) => {
-    let s = DICTS[lang]?.[key] ?? en[key] ?? key;
+    let s = overrides[lang]?.[key] ?? DICTS[lang]?.[key] ?? overrides.en?.[key] ?? en[key] ?? key;
     if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll('{' + k + '}', v);
     return s;
-  }, [lang]);
+  }, [lang, rev]);
   const value = useMemo(() => ({ lang, setLang, t }), [lang, setLang, t]);
   return <I18nCtx.Provider value={value}>{children}</I18nCtx.Provider>;
 }

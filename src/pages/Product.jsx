@@ -6,7 +6,8 @@ import { Link, navigate } from '../lib/router';
 import { neon, q } from '../lib/neon';
 import { money, num, phoneOk, date } from '../lib/format';
 import { Avatar, Badge, Button, Card, Empty, ErrorBox, Field, Img, Input, Loading, Modal, PageHeader, Select, Textarea, Verified, useToast, cx } from '../components/ui';
-import { FavButton, ProductGrid, PRODUCT_SELECT } from '../components/market';
+import { FavButton, ProductGrid, PRODUCT_SELECT, AddToCart, catImage, Stars } from '../components/market';
+import { SLOTS } from './Cart';
 
 export default function ProductPage({ params }) {
   const t = useT();
@@ -36,7 +37,7 @@ export default function ProductPage({ params }) {
   const s = p.seller;
   const mine = user && p.user_id === user.id;
   const available = p.status === 'active' && p.moderation === 'approved' && (p.kind === 'service' || Number(p.quantity_available) > 0);
-  const imgs = p.images?.length ? p.images : [null];
+  const imgs = p.images?.length ? p.images : [catImage(p.category)];
   const goAuth = () => navigate('/signin?next=' + encodeURIComponent('/product/' + p.id));
 
   return (
@@ -79,12 +80,13 @@ export default function ProductPage({ params }) {
 
           {p.description && <div className="mt-5"><h2 className="font-bold text-forest-900 mb-1">{t('product.description')}</h2><p className="text-ink/85 whitespace-pre-line leading-relaxed">{p.description}</p></div>}
 
-          <div className="mt-6 flex flex-col sm:flex-row gap-2">
+          <div className="mt-6 grid sm:grid-cols-3 gap-2">
             {mine ? (
               <Button size="lg" className="flex-1" onClick={() => navigate('/farm/listings/' + p.id + '/edit')}><Pencil className="h-5 w-5" />{t('listing.edit')}</Button>
             ) : (
               <>
-                <Button size="lg" className="flex-1" disabled={!available} onClick={() => (user ? (profile ? setAsk(true) : navigate('/welcome')) : goAuth())}><ShoppingBag className="h-5 w-5" />{t('product.request')}</Button>
+                {available && <AddToCart p={p} label={t('cart.add')} className="flex-1" />}
+                <Button size="lg" variant={available ? 'secondary' : 'primary'} className="flex-1" disabled={!available} onClick={() => (user ? (profile ? setAsk(true) : navigate('/welcome')) : goAuth())}><ShoppingBag className="h-5 w-5" />{t('product.request')}</Button>
                 <Button size="lg" variant="secondary" className="flex-1" onClick={() => (user ? navigate('/messages/' + s.user_id) : goAuth())}><MessageCircle className="h-5 w-5" />{t('product.contact')}</Button>
               </>
             )}
@@ -98,6 +100,7 @@ export default function ProductPage({ params }) {
                 <div className="min-w-0 flex-1">
                   <div className="font-bold text-forest-900 flex items-center gap-2"><span className="truncate">{s.name}</span><Verified status={s.verification_status} compact /></div>
                   <div className="text-xs text-muted">{t('role.' + (s.seller_type === 'supplier' ? 'supplier' : 'farmer'))} · {s.location_label || s.region}</div>
+                  {s.review_count > 0 && <Stars value={s.rating} count={s.review_count} size={12} />}
                   {s.verification_status !== 'verified' && <div className="text-[11px] text-muted mt-0.5">{t('seller.notVerifiedYet')}</div>}
                 </div>
                 <Store className="h-5 w-5 text-muted" />
@@ -126,7 +129,7 @@ function EnquiryForm({ product, onClose }) {
   const { profile } = useSession();
   const [v, setV] = useState({
     quantity: String(product.min_order || 1), buyer_name: profile?.full_name || '', buyer_phone: profile?.phone || '',
-    delivery_method: 'pickup', delivery_address: profile?.delivery_address || '', preferred_date: '', note: '',
+    delivery_method: 'pickup', delivery_address: profile?.delivery_address || '', preferred_date: '', delivery_slot: '', note: '',
   });
   const [errs, setErrs] = useState({});
   const [busy, setBusy] = useState(false);
@@ -151,7 +154,7 @@ function EnquiryForm({ product, onClose }) {
         product_id: product.id, seller_id: product.seller_id, seller_user_id: product.user_id,
         product_name: product.name, unit: product.unit, unit_price: product.price,
         quantity: qty, buyer_name: v.buyer_name.trim(), buyer_phone: v.buyer_phone.trim(), delivery_method: v.delivery_method,
-        delivery_address: v.delivery_address.trim() || null, preferred_date: v.preferred_date || null, note: v.note.trim() || null,
+        delivery_address: v.delivery_address.trim() || null, preferred_date: v.preferred_date || null, delivery_slot: v.delivery_slot || null, note: v.note.trim() || null,
       }).select('id'));
       toast(t('enquiry.sent'));
       navigate('/orders/' + row.id);
@@ -181,7 +184,10 @@ function EnquiryForm({ product, onClose }) {
           </Select>
         </Field>
         {v.delivery_method === 'delivery' && <Field label={t('form.address')} error={errs.delivery_address} required><Textarea rows={2} value={v.delivery_address} onChange={set('delivery_address')} /></Field>}
-        <Field label={t('enquiry.date')}><Input type="date" min={new Date().toISOString().slice(0, 10)} value={v.preferred_date} onChange={set('preferred_date')} /></Field>
+        <div className="grid grid-cols-2 gap-3">
+          <Field label={t('enquiry.date')}><Input type="date" min={new Date().toISOString().slice(0, 10)} value={v.preferred_date} onChange={set('preferred_date')} /></Field>
+          <Field label={t('enquiry.slot')}><Select value={v.delivery_slot} onChange={set('delivery_slot')}><option value="">—</option>{SLOTS.map((x) => <option key={x} value={x}>{t('slot.' + x)}</option>)}</Select></Field>
+        </div>
         <Field label={t('enquiry.note')} hint={t('enquiry.noteHint')}><Textarea rows={3} maxLength={1000} value={v.note} onChange={set('note')} /></Field>
         <ErrorBox error={err} />
         <p className="text-xs text-muted">{t('product.noPaymentNote')}</p>

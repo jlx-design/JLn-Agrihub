@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Home, Store, Sprout, ShoppingBag, MessageCircle, User, Bell, Search, Menu, X, GraduationCap, Shield, Download, Globe, LogOut, Heart, CloudSun } from 'lucide-react';
+import { Home, Compass, Sprout, ClipboardList, MessageCircle, User, Bell, Search, Menu, X, Shield, Download, Globe, LogOut, Heart, ShoppingCart } from 'lucide-react';
+import { useCart } from '../lib/cart';
 import { Link, useRoute, navigate } from '../lib/router';
 import { useSession } from '../lib/session';
 import { useI18n, LANGUAGES } from '../lib/i18n';
@@ -68,6 +69,7 @@ export default function Layout({ children }) {
   const { user, profile, isAdmin, isSeller, signOut } = useSession();
   const { t } = useI18n();
   const counts = useUnread(user);
+  const { count: cartCount } = useCart();
   const install = useInstall();
   const [menu, setMenu] = useState(false);
   useEffect(() => setMenu(false), [path]);
@@ -76,28 +78,23 @@ export default function Layout({ children }) {
   const publicNav = [
     { to: '/', label: t('nav.home') },
     { to: '/market', label: t('nav.marketplace') },
+    { to: '/farmers', label: t('nav.farmers') },
     { to: '/academy', label: t('nav.academy') },
     { to: '/insights', label: t('nav.insights') },
     { to: '/about', label: t('nav.about') },
     { to: '/contact', label: t('nav.contact') },
   ];
-  const bottom = user ? [
+  const bottom = [
     { to: '/', label: t('nav.home'), icon: Home },
-    { to: '/market', label: t('nav.market'), icon: Store },
-    isSeller ? { to: '/farm', label: profile?.role === 'supplier' ? t('nav.myBusiness') : t('nav.myFarm'), icon: Sprout } : { to: '/orders', label: t('nav.orders'), icon: ShoppingBag },
-    { to: '/messages', label: t('nav.messages'), icon: MessageCircle, badge: counts.messages },
-    { to: '/profile', label: t('nav.profile'), icon: User },
-  ] : [
-    { to: '/', label: t('nav.home'), icon: Home },
-    { to: '/market', label: t('nav.market'), icon: Store },
-    { to: '/academy', label: t('nav.academy'), icon: GraduationCap },
-    { to: '/insights', label: t('nav.weather'), icon: CloudSun },
-    { to: '/signin', label: t('nav.signIn'), icon: User },
+    { to: '/market', label: t('nav.explore'), icon: Compass },
+    user && isSeller ? { to: '/farm', label: profile?.role === 'supplier' ? t('nav.myBusiness') : t('nav.myFarm'), icon: Sprout } : { to: '/orders', label: t('nav.orders'), icon: ClipboardList },
+    { to: '/cart', label: t('nav.cart'), icon: ShoppingCart, badge: cartCount },
+    user ? { to: '/profile', label: t('nav.profile'), icon: User } : { to: '/signin', label: t('nav.signIn'), icon: User },
   ];
   const hideChrome = ['/signin', '/signup', '/reset', '/welcome'].includes(path);
 
   return (
-    <div className="min-h-dvh flex flex-col">
+    <div className={cx('min-h-dvh flex flex-col', !hideChrome && 'has-bottom-nav')}>
       {!hideChrome && (
         <header className="sticky top-0 z-40 bg-cream/90 backdrop-blur border-b border-line/60">
           <div className="max-w-6xl mx-auto px-4 h-16 flex items-center gap-3">
@@ -109,6 +106,16 @@ export default function Layout({ children }) {
             </nav>
             <div className="flex-1" />
             <Link to="/search" className="h-10 w-10 rounded-full hover:bg-sand flex items-center justify-center" aria-label={t('nav.search')}><Search className="h-5 w-5 text-forest-900" /></Link>
+            <Link to="/cart" className="relative hidden lg:flex h-10 w-10 rounded-full hover:bg-sand items-center justify-center" aria-label={t('nav.cart')}>
+              <ShoppingCart className="h-5 w-5 text-forest-900" />
+              {cartCount > 0 && <span className="absolute top-1.5 right-1 min-w-4 h-4 px-1 rounded-full bg-gold-500 text-[10px] font-bold text-forest-950 flex items-center justify-center">{cartCount}</span>}
+            </Link>
+            {user && (
+              <Link to="/messages" className="relative lg:hidden h-10 w-10 rounded-full hover:bg-sand flex items-center justify-center" aria-label={t('nav.messages')}>
+                <MessageCircle className="h-5 w-5 text-forest-900" />
+                {counts.messages > 0 && <span className="absolute top-1.5 right-1.5 min-w-4 h-4 px-1 rounded-full bg-gold-500 text-[10px] font-bold text-forest-950 flex items-center justify-center">{counts.messages}</span>}
+              </Link>
+            )}
             {user && (
               <Link to="/notifications" className="relative h-10 w-10 rounded-full hover:bg-sand flex items-center justify-center" aria-label={t('nav.notifications')}>
                 <Bell className="h-5 w-5 text-forest-900" />
@@ -182,16 +189,17 @@ export default function Layout({ children }) {
       {!hideChrome && <Footer install={install} />}
 
       {!hideChrome && (
-        <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 px-3 pb-[max(.6rem,env(safe-area-inset-bottom))]" aria-label="Bottom">
-          <div className="mx-auto max-w-md bg-forest-900/95 backdrop-blur rounded-3xl shadow-float flex items-stretch justify-around px-1.5 py-1.5">
+        <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-line shadow-[0_-4px_16px_-8px_rgba(11,39,22,.18)] safe-bottom" aria-label="Bottom">
+          <div className="mx-auto max-w-lg grid grid-cols-5 h-16">
             {bottom.map((b) => {
               const on = active(b.to);
               const Icon = b.icon;
               return (
-                <Link key={b.to} to={b.to} className={cx('relative flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-2xl text-[11px] font-semibold transition', on ? 'bg-leaf-500 text-forest-950' : 'text-cream/80')} aria-current={on ? 'page' : undefined}>
-                  <Icon className="h-5 w-5" aria-hidden />
+                <Link key={b.to} to={b.to} className={cx('relative flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition', on ? 'text-forest-800' : 'text-muted')} aria-current={on ? 'page' : undefined}>
+                  {on && <span className="absolute top-0 h-1 w-10 rounded-b-full bg-leaf-500" aria-hidden />}
+                  <Icon className="h-[22px] w-[22px]" strokeWidth={on ? 2.3 : 1.9} aria-hidden />
                   <span className="truncate max-w-full px-1">{b.label}</span>
-                  {b.badge > 0 && <span className="absolute top-0.5 right-[22%] min-w-4 h-4 px-1 rounded-full bg-gold-400 text-[10px] text-forest-950 flex items-center justify-center">{b.badge > 9 ? '9+' : b.badge}</span>}
+                  {b.badge > 0 && <span className="absolute top-1.5 left-1/2 ml-2 min-w-4 h-4 px-1 rounded-full bg-gold-400 text-[10px] text-forest-950 flex items-center justify-center">{b.badge > 9 ? '9+' : b.badge}</span>}
                 </Link>
               );
             })}
@@ -205,7 +213,7 @@ export default function Layout({ children }) {
 function Footer({ install }) {
   const { t } = useI18n();
   return (
-    <footer className="bg-forest-950 text-cream/85 mt-10 pb-28 lg:pb-0">
+    <footer className="bg-forest-950 text-cream/85 mt-10">
       <div className="max-w-6xl mx-auto px-4 py-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         <div className="sm:col-span-2">
           <Logo size={40} light />
@@ -218,6 +226,7 @@ function Footer({ install }) {
           <ul className="space-y-2 text-sm">
             <li><Link to="/market" className="hover:text-gold-400">{t('nav.marketplace')}</Link></li>
             <li><Link to="/market?type=service" className="hover:text-gold-400">{t('footer.services')}</Link></li>
+            <li><Link to="/farmers" className="hover:text-gold-400">{t('nav.farmers')}</Link></li>
             <li><Link to="/academy" className="hover:text-gold-400">{t('nav.academy')}</Link></li>
             <li><Link to="/insights" className="hover:text-gold-400">{t('nav.insights')}</Link></li>
           </ul>

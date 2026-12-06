@@ -22,6 +22,10 @@ import Insights from './pages/Insights';
 import { About, Contact } from './pages/Info';
 import SearchPage from './pages/Search';
 import Admin from './pages/Admin';
+import Farmers from './pages/Farmers';
+import Cart from './pages/Cart';
+import { CartProvider } from './lib/cart';
+import LanguageGate from './components/LanguageGate';
 import { ShieldAlert, Compass } from 'lucide-react';
 
 // [pattern, component, access] access: 'public' | 'user' | 'seller' | 'admin'
@@ -30,6 +34,8 @@ const ROUTES = [
   ['/market', Market, 'public'],
   ['/product/:id', ProductPage, 'public'],
   ['/seller/:id', SellerPage, 'public'],
+  ['/farmers', Farmers, 'public'],
+  ['/cart', Cart, 'public'],
   ['/academy', Academy, 'public'],
   ['/academy/:slug', Article, 'public'],
   ['/insights', Insights, 'public'],
@@ -123,9 +129,12 @@ export default function App() {
         <RouterProvider>
           <SessionProvider>
             <ToastProvider>
-              <Layout>
-                <Router />
-              </Layout>
+              <CartProvider>
+                <Layout>
+                  <Router />
+                </Layout>
+                <LanguageGate />
+              </CartProvider>
             </ToastProvider>
           </SessionProvider>
         </RouterProvider>

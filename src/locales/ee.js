@@ -86,4 +86,5 @@ export default {
 
   'search.prompt': 'Nuka dim nèle?', 'search.farmers': 'Agbledelawo', 'search.suppliers': 'Nudzralawo',
   'about.title': 'JLn AgriHub ŋuti', 'contact.title': 'Ka asi mía ŋu',
+  'nav.cart': 'Kusi', 'nav.explore': 'Dzro', 'nav.farmers': 'Agbledelawo', 'cart.title': 'Kusi', 'cart.add': 'Tsɔe de kusi me', 'gate.title': 'Tia wò gbe',
 };

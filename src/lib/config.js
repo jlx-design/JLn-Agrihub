@@ -57,3 +57,12 @@ export const BUYER_MOVES = {
 };
 
 export const ARTICLE_CATEGORIES = ['farming_guides', 'crop_production', 'soil', 'pests', 'livestock', 'post_harvest', 'agribusiness', 'tutorials', 'news'];
+
+// Original JLn AgriHub imagery (hosted in the original app's public media library).
+const M = (id) => `https://media.base44.com/images/public/6a81ed0fa8d39afcc03fc093/${id}_generated_image.png`;
+export const IMAGES = {
+  hero: M('6d53c96ec'),
+  founder: 'https://base44.app/api/apps/6a81ed0fa8d39afcc03fc093/files/mp/public/6a81ed0fa8d39afcc03fc093/4894ebcacaf6ffdf9e16a5e1ba82fe13_joshua-likem-nyoape.jpg',
+  farmCover: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=600&q=70',
+};
+export const FOUNDER_NAME = 'Joshua Likem Nyoape';

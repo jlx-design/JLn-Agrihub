@@ -127,6 +127,11 @@ export function SellerFields({ v, set, type, errs = {} }) {
         <Field label={t('seller.district')}><Input value={v.district || ''} onChange={(e) => set({ district: e.target.value })} maxLength={60} /></Field>
       </div>
       <Field label={t('seller.locationLabel')} hint={t('seller.locationHint')}><Input value={v.location_label || ''} onChange={(e) => set({ location_label: e.target.value })} maxLength={120} /></Field>
+      <div className="rounded-xl bg-sand/60 p-3 flex items-center gap-3">
+        <div className="flex-1 text-xs text-muted">{v.latitude != null ? t('seller.pinSet', { lat: Number(v.latitude).toFixed(4), lon: Number(v.longitude).toFixed(4) }) : t('seller.pinHint')}</div>
+        <button type="button" className="h-9 px-3 rounded-lg bg-white border border-line text-sm font-semibold" onClick={() => navigator.geolocation?.getCurrentPosition((p) => set({ latitude: Number(p.coords.latitude.toFixed(5)), longitude: Number(p.coords.longitude.toFixed(5)) }), () => alert(t('seller.pinFail')), { enableHighAccuracy: true, timeout: 15000 })}>{t('seller.usePin')}</button>
+        {v.latitude != null && <button type="button" className="text-xs text-muted underline" onClick={() => set({ latitude: null, longitude: null })}>{t('common.remove')}</button>}
+      </div>
       {farmer ? (
         <>
           <Field label={t('seller.farmTypes')}><MultiToggle options={FARM_TYPES} value={v.farm_types || []} onChange={(farm_types) => set({ farm_types })} labelFor={(o) => t('farmType.' + o)} /></Field>
@@ -166,5 +171,6 @@ export function sellerPayload(v, type) {
     farm_types: type === 'supplier' ? [] : v.farm_types || [], services: type === 'supplier' ? v.services || [] : [],
     farm_size: v.farm_size?.trim() || null, bio: v.bio?.trim() || null, contact_phone: v.contact_phone?.trim() || null,
     photo_url: v.photo_url || null, cover_url: v.cover_url || null,
+    latitude: v.latitude ?? null, longitude: v.longitude ?? null,
   };
 }

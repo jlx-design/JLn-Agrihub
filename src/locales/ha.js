@@ -159,4 +159,10 @@ export default {
   'search.prompt': 'Me kake nema?', 'search.none': 'Babu sakamako na “{q}”', 'search.products': 'Kaya', 'search.services': 'Sabis', 'search.farmers': 'Manoma',
   'search.suppliers': 'Masu sayarwa', 'search.learning': 'Koyo',
   'about.title': 'Game da JLn AgriHub', 'contact.title': 'Tuntuɓe mu', 'contact.email': 'Imel',
+  'nav.cart': 'Kwando', 'nav.explore': 'Bincika', 'nav.farmers': 'Manoma', 'cat.legumes': 'Wake da ire-irensu', 'cat.other_produce': 'Sauran amfanin gona',
+  'home.sellCta': 'Sayar da amfanin gonarka', 'home.farmers': 'Haɗu da manomanmu', 'home.browseMarket': 'Duba kasuwa', 'home.areYouFarmer': 'Kai manomi ne?',
+  'home.applyFarmer': 'Shiga a matsayin manomi', 'home.step': 'Mataki {n}', 'cart.title': 'Kwando', 'cart.add': 'Saka a kwando', 'cart.added': 'An saka {name} a kwando',
+  'cart.empty': 'Kwandonka babu komai', 'cart.continue': 'Ci gaba', 'cart.send': 'Aika buƙatu {n}', 'cart.sent': 'An aika buƙatu {n}',
+  'farmers.title': 'Manoma da masu sayarwa', 'farmers.view': 'Duba gona', 'review.title': 'Ba mai sayarwa maki', 'review.submit': 'Aika',
+  'gate.title': 'Zaɓi harshenka', 'gate.subtitle': 'Za ka iya canza shi kowane lokaci.', 'enquiry.slot': 'Lokacin da kake so', 'slot.morning': 'Safe', 'slot.afternoon': 'Rana', 'slot.evening': 'Yamma',
 };

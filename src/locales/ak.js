@@ -196,4 +196,10 @@ export default {
   'search.none': 'Yɛanhu hwee wɔ “{q}” ho', 'search.products': 'Nneɛma', 'search.services': 'Adwuma', 'search.farmers': 'Akuafoɔ', 'search.suppliers': 'Adetɔnfoɔ', 'search.learning': 'Adesua',
 
   'about.title': 'JLn AgriHub ho asɛm', 'contact.title': 'Fa ka yɛn', 'contact.email': 'Email',
+  'nav.cart': 'Nkotokuo', 'nav.explore': 'Hwehwɛ', 'nav.farmers': 'Akuafoɔ', 'cat.legumes': 'Adua ahorow', 'cat.other_produce': 'Afuom nnɔbae afoforɔ',
+  'home.sellCta': 'Tɔn w’nnɔbae', 'home.farmers': 'Hyia yɛn akuafoɔ', 'home.browseMarket': 'Hwɛ gua no mu', 'home.areYouFarmer': 'Woyɛ okuafoɔ?',
+  'home.applyFarmer': 'Bra mu sɛ okuafoɔ', 'home.step': 'Anammɔn {n}', 'cart.title': 'Nkotokuo', 'cart.add': 'Fa gu nkotokuo mu', 'cart.added': 'Yɛde {name} agu nkotokuo mu',
+  'cart.empty': 'Wo nkotokuo mu nni hwee', 'cart.continue': 'Toa so', 'cart.send': 'Soma abisadeɛ {n}', 'cart.sent': 'Yɛasoma abisadeɛ {n}',
+  'farmers.title': 'Akuafoɔ ne adetɔnfoɔ', 'farmers.view': 'Hwɛ afuo no', 'review.title': 'Ma ɔtɔnfoɔ yi nsɛnkyerɛnne', 'review.submit': 'Soma',
+  'gate.title': 'Paw wo kasa', 'gate.subtitle': 'Wobɛtumi asesa no berɛ biara.', 'enquiry.slot': 'Berɛ a wopɛ', 'slot.morning': 'Anɔpa', 'slot.afternoon': 'Awia', 'slot.evening': 'Anwummerɛ',
 };
