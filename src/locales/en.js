@@ -192,7 +192,7 @@ export default {
   'prefs.notify_messages': 'New messages', 'prefs.notify_listings': 'Listing updates', 'prefs.notify_account': 'Account and verification',
   'verify.title': 'Verification', 'verify.unverified': 'Not verified', 'verify.pending': 'Under review', 'verify.verified': 'Verified', 'verify.rejected': 'Not approved',
   'verify.explain': 'Our team reviews your profile and may contact you to confirm your farm or business. Verified sellers get a badge.',
-  'verify.request': 'Request verification', 'verify.requested': 'Verification requested', 'verify.promptTitle': 'Get verified', 'verify.promptText': 'Verified sellers earn more trust from buyers.',
+  'verify.request': 'Request verification', 'verify.requestApproval': 'Request approval to sell', 'verify.gateTitle': 'Approval needed before you can sell', 'verify.gateText': 'JLn AgriHub approves every farmer and supplier first. Send an approval request and the team will review it. Once approved you get a Verified badge and can add listings.', 'verify.gatePendingTitle': 'Your request is under review', 'verify.gatePendingText': 'The JLn AgriHub team is reviewing your request. You will be notified when you are approved and can then add listings.', 'verify.backToFarm': 'Back to my farm', 'verify.requested': 'Verification requested', 'verify.promptTitle': 'Get verified', 'verify.promptText': 'Verified sellers earn more trust from buyers.',
 
   'academy.title': 'Agri Academy', 'academy.subtitle': 'Practical farming guides, business tips and tutorials.', 'academy.search': 'Search guides',
   'academy.none': 'No guides found', 'academy.notFound': 'Guide not found', 'academy.minutes': '{n} min read',

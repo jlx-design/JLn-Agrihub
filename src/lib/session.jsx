@@ -20,7 +20,16 @@ export function SessionProvider({ children }) {
 
   const loadProfile = useCallback(async (user) => {
     if (!user) return { profile: null, seller: null };
-    const [profile] = await q(neon.from('profiles').select('*').eq('id', user.id).limit(1));
+    let [profile] = await q(neon.from('profiles').select('*').eq('id', user.id).limit(1));
+    if (profile && profile.role !== 'admin') {
+      try {
+        const r = await neon.rpc('is_bootstrap_admin');
+        if (r?.data === true) {
+          await q(neon.from('profiles').update({ role: 'admin' }).eq('id', user.id));
+          [profile] = await q(neon.from('profiles').select('*').eq('id', user.id).limit(1));
+        }
+      } catch { /* not the owner account; ignore */ }
+    }
     let seller = null;
     if (profile && (profile.role === 'farmer' || profile.role === 'supplier' || profile.role === 'admin')) {
       const rows = await q(neon.from('sellers').select('*').eq('user_id', user.id).limit(1));

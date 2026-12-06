@@ -10,8 +10,13 @@ import WeatherCard from '../components/WeatherCard';
 
 export default function FarmHub({ params }) {
   const t = useT();
-  const { profile, seller } = useSession();
+  const { profile, seller, refresh } = useSession();
+  const toast = useToast();
   const tab = params.tab || 'overview';
+  const approved = profile?.role === 'admin' || seller?.verification_status === 'verified';
+  const requestApproval = async () => {
+    try { await q(neon.from('sellers').update({ verification_status: 'pending' }).eq('id', seller.id)); await refresh(); toast(t('verify.requested')); } catch (e) { toast(t(e.message), 'error'); }
+  };
   const supplier = profile?.role === 'supplier' || seller?.seller_type === 'supplier';
   if (!seller) {
     return <Empty icon={Sprout} title={t('farm.noProfile')} text={t('farm.noProfileText')} action={<LinkButton href="#/profile">{t('farm.setUp')}</LinkButton>} />;
@@ -31,8 +36,19 @@ export default function FarmHub({ params }) {
           <h1 className="t-h1 text-forest-900 truncate">{seller.name}</h1>
           <div className="mt-1">{seller.verification_status === 'verified' ? <Badge tone="green"><BadgeCheck className="h-3.5 w-3.5" />{t('seller.verified')}</Badge> : <Badge tone={seller.verification_status === 'pending' ? 'gold' : 'gray'}>{t('verify.' + seller.verification_status)}</Badge>}</div>
         </div>
-        <Button onClick={() => navigate('/farm/listings/new')} className="shrink-0"><Plus className="h-5 w-5" /><span className="hidden sm:inline">{t('listing.add')}</span></Button>
+        {approved && <Button onClick={() => navigate('/farm/listings/new')} className="shrink-0"><Plus className="h-5 w-5" /><span className="hidden sm:inline">{t('listing.add')}</span></Button>}
       </div>
+      {!approved && (
+        <Card className="p-4 mb-4 flex items-start gap-3 bg-gold-100/60 border-gold-400/40">
+          <BadgeCheck className="h-6 w-6 text-gold-600 shrink-0 mt-0.5" />
+          <div className="flex-1 text-sm">
+            <div className="t-h3 text-forest-900">{seller.verification_status === 'pending' ? t('verify.gatePendingTitle') : t('verify.gateTitle')}</div>
+            <div className="text-muted mt-0.5">{seller.verification_status === 'pending' ? t('verify.gatePendingText') : t('verify.gateText')}</div>
+            {seller.verification_status === 'rejected' && seller.verification_note && <div className="text-red-700 mt-1">{seller.verification_note}</div>}
+            {['unverified', 'rejected'].includes(seller.verification_status) && <Button size="sm" className="mt-3" onClick={requestApproval}>{t('verify.requestApproval')}</Button>}
+          </div>
+        </Card>
+      )}
       <Tabs tabs={tabs} value={tab} onChange={(v) => navigate(v === 'overview' ? '/farm' : '/farm/' + v, { replace: true })} />
       {tab === 'overview' && <Overview supplier={supplier} />}
       {tab === 'listings' && <Listings />}
@@ -73,13 +89,6 @@ function Overview({ supplier }) {
           <Stat label={t('farm.newRequests')} value={pending} icon={ClipboardList} tone="gold" />
           <Stat label={t('farm.openOrders')} value={d.open.length} icon={TrendingUp} />
         </div>
-        {seller.verification_status === 'unverified' && (
-          <Card className="p-4 flex items-center gap-3 bg-gold-100/60 border-gold-400/40">
-            <BadgeCheck className="h-6 w-6 text-gold-600 shrink-0" />
-            <div className="flex-1 text-sm"><div className="t-h3 text-forest-900">{t('verify.promptTitle')}</div><div className="text-muted">{t('verify.promptText')}</div></div>
-            <LinkButton href="#/profile" size="sm" variant="secondary">{t('verify.request')}</LinkButton>
-          </Card>
-        )}
         <Card className="p-4">
           <div className="flex items-center justify-between mb-3"><h2 className="t-h3 text-forest-900">{t('farm.latestRequests')}</h2><Link to="/farm/orders" className="text-sm font-semibold text-leaf-600">{t('common.seeAll')}</Link></div>
           {d.open.length === 0 ? <p className="text-sm text-muted py-4 text-center">{t('farm.noRequests')}</p> : (

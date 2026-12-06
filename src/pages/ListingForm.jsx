@@ -11,7 +11,7 @@ import { useCategories } from '../components/market';
 export default function ListingForm({ params }) {
   const t = useT();
   const toast = useToast();
-  const { seller } = useSession();
+  const { seller, profile } = useSession();
   const cats = useCategories();
   const editing = !!params.id;
   const [v, setV] = useState(null);
@@ -31,6 +31,9 @@ export default function ListingForm({ params }) {
     }).catch((e) => { setErr(e); setV(false); });
   }, [params.id]);
 
+  if (!editing && profile?.role !== 'admin' && seller?.verification_status !== 'verified') {
+    return <div className="max-w-2xl mx-auto p-4"><Card className="p-6 text-center"><h1 className="t-h2 text-forest-900">{t('verify.gateTitle')}</h1><p className="text-muted mt-2">{t('verify.gateText')}</p><Button className="mt-4" onClick={() => navigate('/farm')}>{t('verify.backToFarm')}</Button></Card></div>;
+  }
   if (v === null) return <Loading />;
   if (v === false) return <div className="max-w-2xl mx-auto p-4"><ErrorBox error={err} /></div>;
   const set = (k) => (e) => setV({ ...v, [k]: e.target.value });
