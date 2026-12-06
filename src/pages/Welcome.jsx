@@ -6,7 +6,7 @@ import { navigate } from '../lib/router';
 import { neon, q } from '../lib/neon';
 import { BUYER_TYPES } from '../lib/config';
 import { phoneOk } from '../lib/format';
-import { Button, ErrorBox, Field, Input, Logo, Select, cx } from '../components/ui';
+import { Button, ErrorBox, Field, Input, Logo, Select, Spinner, cx } from '../components/ui';
 import { RegionSelect, SellerFields, validateSeller, sellerPayload } from '../components/forms';
 
 export default function Welcome({ query }) {
@@ -24,14 +24,20 @@ export default function Welcome({ query }) {
   const [err, setErr] = useState(null);
   const next = query.next ? decodeURIComponent(query.next) : null;
   const [admin, setAdmin] = useState(false);
+  const [checking, setChecking] = useState(true);
+  const [adminNote, setAdminNote] = useState('');
   useEffect(() => {
     if (!user) return undefined;
     let live = true;
-    const check = (left) => neon.rpc('is_bootstrap_admin').then(({ data, error }) => {
+    const check = async (left) => {
+      let res = null;
+      try { res = await neon.rpc('is_bootstrap_admin'); } catch (e) { res = { error: e }; }
       if (!live) return;
-      if (data === true) { setAdmin(true); setRole('buyer'); setStep(2); }
-      else if ((error || data == null) && left > 0) setTimeout(() => check(left - 1), 800);
-    }).catch(() => { if (live && left > 0) setTimeout(() => check(left - 1), 800); });
+      if (res?.data === true) { setAdmin(true); setRole('buyer'); setStep(2); setChecking(false); return; }
+      if (res?.error && left > 0) { setTimeout(() => check(left - 1), 800); return; }
+      if (res?.error) setAdminNote(String(res.error.message || res.error));
+      setChecking(false);
+    };
     check(3);
     return () => { live = false; };
   }, [user?.id]);
@@ -72,6 +78,7 @@ export default function Welcome({ query }) {
     } catch (e2) { setErr(e2); } finally { setBusy(false); }
   };
 
+  if (user && checking) return <div className="min-h-[60vh] grid place-items-center"><Spinner className="h-7 w-7" /></div>;
   return (
     <div className="min-h-dvh max-w-xl mx-auto px-5 py-6">
       <div className="flex items-center justify-between">
@@ -96,6 +103,7 @@ export default function Welcome({ query }) {
             ))}
           </div>
           <Button size="lg" className="w-full mt-6" disabled={!role} onClick={() => setStep(2)}>{t('common.continue')}<ArrowRight className="h-5 w-5" /></Button>
+          {adminNote && <p className="mt-3 text-xs text-muted break-words">Admin check failed: {adminNote}</p>}
         </div>
       ) : (
         <form onSubmit={finish} className="mt-8 space-y-4" noValidate>
