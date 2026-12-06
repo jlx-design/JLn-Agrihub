@@ -91,14 +91,23 @@ export default function Welcome({ query }) {
         </div>
       ) : (
         <form onSubmit={finish} className="mt-8 space-y-4" noValidate>
-          <button type="button" onClick={() => setStep(1)} className="inline-flex items-center gap-1 text-sm font-semibold text-leaf-600"><ArrowLeft className="h-4 w-4" />{t('welcome.changeRole')}</button>
-          <h1 className="t-h1 text-forest-900">{t('welcome.details')}</h1>
+          {admin ? (
+            <div className="rounded-2xl bg-gold-100 border border-gold-400/50 p-4">
+              <h1 className="t-h1 text-forest-900">{t('welcome.adminTitle')}</h1>
+              <p className="t-small text-ink/75 mt-1">{t('welcome.adminText')}</p>
+            </div>
+          ) : (
+            <>
+              <button type="button" onClick={() => setStep(1)} className="inline-flex items-center gap-1 text-sm font-semibold text-leaf-600"><ArrowLeft className="h-4 w-4" />{t('welcome.changeRole')}</button>
+              <h1 className="t-h1 text-forest-900">{t('welcome.details')}</h1>
+            </>
+          )}
           <Field label={t('form.fullName')} error={errs.full_name} required><Input value={v.full_name} onChange={(e) => setV({ ...v, full_name: e.target.value })} autoComplete="name" /></Field>
           <div className="grid sm:grid-cols-2 gap-3">
             <Field label={t('form.phone')} hint={t('welcome.phoneHint')} error={errs.phone}><Input type="tel" value={v.phone} onChange={(e) => setV({ ...v, phone: e.target.value })} autoComplete="tel" /></Field>
             <Field label={t('form.region')} error={errs.region} required><RegionSelect value={v.region} onChange={(region) => setV({ ...v, region })} /></Field>
           </div>
-          {role === 'buyer' && (
+          {role === 'buyer' && !admin && (
             <div className="grid sm:grid-cols-2 gap-3">
               <Field label={t('buyer.type')}><Select value={v.buyer_type} onChange={(e) => setV({ ...v, buyer_type: e.target.value })}>{BUYER_TYPES.map((b) => <option key={b} value={b}>{t('buyerType.' + b)}</option>)}</Select></Field>
               <Field label={t('buyer.business')}><Input value={v.business_name} onChange={(e) => setV({ ...v, business_name: e.target.value })} /></Field>

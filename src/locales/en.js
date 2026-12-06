@@ -299,4 +299,5 @@ export default {
   'bulk.row': 'Row {n}', 'bulk.done': '{n} listings added',
   'admin.tab.translations': 'Translations', 'admin.searchText': 'Search text or key', 'admin.missingOnly': 'Missing only', 'admin.translated': '{done} of {total} strings translated',
   'admin.translationsHint': 'Saved changes appear for everyone right away. Leave a box empty and save to go back to the built-in text.', 'admin.typeTranslation': 'Type the translation', 'admin.edited': 'edited',
+  'welcome.adminTitle': 'Administrator account', 'welcome.adminText': 'This email is the JLn AgriHub administrator. Add your name and region to open the Admin dashboard. You can also set up a farm or business later from your profile.',
 };
