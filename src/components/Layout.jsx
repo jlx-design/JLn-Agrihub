@@ -100,7 +100,7 @@ export default function Layout({ children }) {
   return (
     <div className={cx('min-h-dvh flex flex-col', !hideChrome && 'has-bottom-nav')}>
       {!hideChrome && (
-        <header className="sticky top-0 z-40 bg-cream/90 backdrop-blur border-b border-line/60">
+        <header className="safe-top sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-line/60">
           <div className="max-w-6xl mx-auto px-4 h-16 flex items-center gap-3">
             <Link to="/" aria-label={BRAND.name} className="shrink-0"><Logo size={34} className="whitespace-nowrap" /></Link>
             <nav className="hidden lg:flex items-center gap-0.5 ml-4 min-w-0" aria-label="Main">
